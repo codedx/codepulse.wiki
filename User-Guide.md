@@ -48,4 +48,37 @@ While on any [trace details](#trace-details) page, the trace list also includes 
 
 #Trace Details
 
+The trace details screen is where most activity in Code Pulse happens. It contains three primary components; the [package list](#package-list), the [treemap](#treemap), and the [trace controls](#trace-controls).
+
+![Trace Details](http://placehold.it/900x600&text=Trace+Details+(Placeholder))
+
+The [package list](#package-list) initially takes up a majority of the screen.
+The [trace controls](#trace-controls) occupy the right-hand side of the screen.
+The [treemap](#treemap) is hidden in a "drawer" by default. There is a `<` button that appears in the right side of the package list's header area; clicking this button will cause the treemap to slide out from under the trace controls, partially covering the package list.
+
+To get to the trace details page, you can click one of the trace links in the [trace list](#trace-list). Also, after creating or importing a trace, Code Pulse will automatically send you to its corresponding details page.
+
+##Package List
+
+The package list shows a high level view of the code. Each entry in the list represents either a Java package that was found during the analysis, or a high level grouping.
+
+> When creating the trace, Code Pulse searches for class files within the chosen input file (which is some sort of compressed archive). When it finds `.class` files, the corresponding classes are assigned to the "Classes" group. When it finds `.jar` or other compressed archives within the main file, it assigns any `.class` files within that sub-archive to the "Jars" group. When it finds a `.jsp` file, it creates a corresponding entry under the "JSPs" group.
+
+Each item in the package list has the following sections, listed from left to right:
+
+ - **expand/collapse button** If the item has children in the package/group hierarchy, there will be a "+" button at the far left. Clicking the button expands the item's children. Clicking it again collapses the children.
+ - **selection checkbox** Clicking this box selects the corresponding item and all of its children. Selected items are then displayed in the [treemap](#treemap).
+ - **name** Displays the name of the package or group.
+
+   > **Note:** In some cases, Code Pulse needs to make the distinction between "classes in package 'com.foo.bar'" and "classes in package 'com.foo.bar' and any of its subpackages". If there is the need to express the former ("classes in package 'com.foo.bar' but *not* its subpackages), Code Pulse will generate a "\<self\>" node to represent it, as a child of the package it represents.
+ - **trace selection checkbox** This checkbox is used to determine which classes will be instrumented when tracing is in progress. Anything not checked here will not be considered for tracing. This is useful in case you picked a large `.war` file to trace, but it includes a lot of third-party dependencies that you don't care about. By default, Code Pulse will pick classes from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "Jars" group.
+ - **method count** Shows the total number of methods found within the package/group and any of its children.
+ - **percent coverage** A bar chart that shows the percentage of methods that have been encountered by the trace (affected by selectios in the [trace controls](#trace-controls)) While the trace is running, these bars will generally grow, as methods in the program are encountered.
+
+ > **Note:** When the [treemap](#treemap) is in view, the percent coverage bars are collapsed; only the percent label is visible instead of the bar.
+
+##Treemap
+**TODO**
+
+##Trace Controls
 **TODO**
