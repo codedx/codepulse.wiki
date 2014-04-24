@@ -153,6 +153,8 @@ If something went wrong, you'll likely see an error message in the console when 
 
 Your application should appear to run exactly as it normally does. Communicating with Code Pulse does add some overhead, so expect some slow-down, especially when the application is CPU-intensive.
 
+As method are called during a trace, the corresponding things in the trace details page will briefly be highlighted in orange. For whichever packages or groups the method belonged to, those items will light up in the package list. Nodes in the treemap will light up as their corresponding methods are called as well.
+
 Closing the application will cause the trace to end. Alternatively, you can click the "End Trace" button to tell your application to disconnect from Code Pulse but continue to run normally.
 
 ###Recordings
