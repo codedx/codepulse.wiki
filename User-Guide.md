@@ -85,7 +85,7 @@ The treemap exists in a "drawer" that slides out from behind the [trace controls
 
 The selection of items in the [package list](#package-list) controls the contents of the treemap. No selection means no content. By selecting an item like `com.foo.bar` from the "Classes" group, the treemap will change to display a visualization of the packages, classes, and methods within `com.foo.bar`.
 
-[!Treemap](http://placehold.it/500x400&text=Treemap+(Placeholder))
+![Treemap](http://placehold.it/500x400&text=Treemap+(Placeholder))
 
 > **Note:** A [treemap](http://en.wikipedia.org/wiki/Treemapping) is a method for displaying hierarchical data by using nested rectangles. In Code Pulse's case, we display code; groups contain packages (and sometimes other groups), packages contain classes (and sometimes other packages), and classes contain methods. The groupings Code Pulse displays reflect this hierarchy.
 
@@ -97,7 +97,14 @@ Once run-time tracing has begun, the tooltip will also display information about
 
 ![Treemap Tooltip with Coverage](http://placehold.it/500x200&text=Tooltip2+(Placeholder))
 
-**Still more TODO**
+The area of each method displayed in the treemap is proportional to the number of [instructions](http://en.wikipedia.org/wiki/Java_bytecode_instruction_listings) in the method. Classes are sized to fit their children, and packages are sized to fit their own children, plus a small area for a title bar.
+Title bars are not always wide enough to fit the entire title. For example, a package named `com.example.foo.bar.example` may be displayed as "example" because the area wasn't wide enough to fit the entire text. You can always see the full text in the tool tip by mousing over the package's title area.
+
+Once you have started tracing your program, Code Pulse will keep track of the methods it sees during the trace. Certain segments of time are treated as "recordings" (see more in the [trace controls](#trace-controls) section). Each recording is associated with a color. When trace encounter information is available, these colors can be used to color items in the treemap.
+By default, the "All Activity" color is shown for any item that was encountered during a trace. As you select recordings in the trace controls, their colors will override the "all" color. Selecting multiple recordings will cause the treemap to use the "Overlaps" color for nodes that were encountered by more than one of the selected recordings. Recordings are explained in further detail in the [trace controls](#trace-controls) section.
+In addition to coloring, each node that was encountered by a recording makes a note of which recording(s) encountered it in its tooltip.
+
+![Treemap with colors and recordings in tooltip](http://placehold.it/500x500&text=Treemap+w/colors+(Placeholder))
 
 ##Trace Controls
 **TODO**
