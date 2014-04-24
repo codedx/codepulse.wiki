@@ -1,0 +1,13 @@
+To create a project, Code Pulse needs two things; a name, and an input file.
+
+![New Project Form](http://placehold.it/500x400&text=New+Project+Form+(Placeholder))
+
+The name can be whatever you want it to be. It is simply used to help distinguish one project from another. You should try to pick different names for each project that you make. If you name everything the same thing, Code Pulse won't be confused, but you might. Don't worry about picking the perfect name up front, you can always change it later.
+
+The input file must be compressed folder containing `.class` files. Generally this will be a `.jar`, `.war`, or `.zip` file. 
+
+> **Note:** most Java-based web apps are distributed as `.war` files. Often times, a `.war` file will contain `.jar` files in a special "lib" folder within itself. Code Pulse will dig into these "nested" jars during its search for `.class` files. As long as it finds at least one somewhere in the file you pick, it can use that file.
+
+To pick a file, you can use the "Browse" button to open up a file picker dialog, or you can simply drag a file straight from your file system to the "Drag a file here" area.
+
+Once you have filled in the form, click the "OK" button to submit it (or the "Cancel" button to clear the form). Code Pulse will start crunching the data, and send you to the [[Project Details Page|Exploring Projects]] while it works.
