@@ -107,4 +107,61 @@ In addition to coloring, each node that was encountered by a recording makes a n
 ![Treemap with colors and recordings in tooltip](http://placehold.it/500x500&text=Treemap+w/colors+(Placeholder))
 
 ##Trace Controls
-**TODO**
+
+The trace controls exist on the right-hand side of the trace details screen. They provide controls for starting and stopping trace connections, as well as for adding and removing "recordings" (explained below).
+
+###About Tracing
+
+"Tracing" (in Code Pulse's case) is the process of observing which methods are called in a Java application while that application is running. Starting the tracing process requires two primary steps:
+
+ 1. *Create a trace in Code Pulse* - this lets Code Pulse figure out what it needs to know about the program it's about to observe, as well as how to represent it to you. [Creating traces](#creating-traces) is explained in the sections above.
+ 2. *Connect the application to Code Pulse* - the application you want to observe needs to know how to tell Code Pulse about what it's doing. This section explains how to set that up.
+
+Once you decide you want to trace a Java application, navigate to the trace you created in Code Pulse, then find the "Start a trace" button in the upper-right part of the window, and click it. The button will give way to a message saying that it is "waiting for a trace connection". This means that Code Pulse is ready to listen. The next step is to get your application to talk to it.
+Your Code Pulse installation should have come with an `agent.jar` file (generally located right next to the Code Pulse executable). Locate this file, then create the following string:
+
+    "-javaagent:</path/to/agent.jar>=localhost:<port>"
+
+Replace the `</path/to/agent.jar>` with the actual path in your file system to where you found `agent.jar`. Replace `<port>` with a port number. The port that Code Pulse is expecting can be found and changed via the "Options" menu at the top of the trace details screen. When you first install Code Pulse, it will probably be 8765. The port number choice is mostly arbitrary; as long as the `<port>` you use in the "javaagent" string is the same as the one Code Pulse expects, it should work.
+
+> **Note:** on some operating systems, port numbers below 1024 require higher permissions to use. Also, try to avoid ports that are already in use. For example, a web server might be using port 8080, so you wouldn't want to use port 8080 as the `<port>`.
+
+> **Advanced Users:** You could also change `localhost` to be an IP address. You could use this to run the traced application on one machine, and Code Pulse on another. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you could replace `localhost:<port>` with `192.168.55.55:8765`.
+
+Code Pulse offers some help with the "javaagent" string if you click the "How do I make a trace connection" link while Code Pulse is waiting for a trace connection. It makes an educated guess at the path to `agent.jar`, and fills in the `<port>` with the number it is currently using.
+
+![Connection Help Popup](http://placehold.it/500x100&text=Connection+Help+(Placeholder))
+
+Once you have determined your "javaagent" string, add it to the command that is used to run your Java application.
+
+For the purposes of this example, the "javaagent" string will be 
+`"-javaagent:C:/Program Files/Code Pulse/agent.jar=localhost:8765"` and the command that you would enter to run your Java application *without* tracing is `java -jar myapp.jar`. All you need to do to run the application *with* tracing is add the "javaagent" string as an extra argument in the command line:
+
+    java "-javaagent:C:/Program Files/Code Pulse/agent.jar=localhost:8765" -jar myapp.jar
+
+If everything goes well, your application should start up and initiate a connection to Code Pulse. If the connection information was correct, Code Pulse will acknowledge the connection, and the "waiting for a trace connection" should be replaced with an "End Trace" button. Congratulations, you have successfully started a trace! As your application starts up, Code Pulse will start updating numbers and colors in the [trace details](#trace-details) screen, and will continue to do so as the application continues to run.
+
+If something went wrong, you'll likely see an error message in the console when you try to run your app. Often times this happens because the connection information was wrong, or Code Pulse wasn't listening for any incoming connections at that time.
+
+Your application should appear to run exactly as it normally does. Communicating with Code Pulse does add some overhead, so expect some slow-down, especially when the application is CPU-intensive.
+
+Closing the application will cause the trace to end. Alternatively, you can click the "End Trace" button to tell your application to disconnect from Code Pulse but continue to run normally.
+
+###Recordings
+
+Once you are tracing a running Java application, you can start and stop "recordings". A recording remembers each method that was traced between the time it was started and the time it was stopped. Recordings are found in the [trace controls](#trace-controls) area, below the legend. They can be selected in order to show their findings in the treemap and package list. To start a recording, simply click the "Start a Recording" button. *(Note: the "Start a Recording" button is only available during a trace.)* New recordings are untitled. You can change a recording's name at any time via the dropdown menu found on the right-hand side of the recording.
+
+![Recording Menu Open](http://placehold.it/200x200&text=(Placeholder))
+
+You can also stop or delete a recording from the same menu. Once a recording is stopped, it does not start again. Any new activity in the traced application will be ignored by that recording. A stopped recording remembers all activity that it saw while it was running, so it can still be selected to view its information. Deleting a recording completely removes it, and is not undoable.
+
+Selecting a recording causes the rest of the screen to react, displaying information about the traced methods that were called during that recording. To select a recording, simply click on it. The package list will update its "Percent Coverage" column to reflect the methods covered by the selected recording. (When there is no selection, the package list shows the percent coverage of the entire trace, regardless of recordings). The treemap will update its colors to indicate which of the displayed methods were traced during the selected recording. (If multiple recordings are selected, and a method was traced by more than one of them, the treemap will use the "Overlaps" color, rather than randomly choosing a recording's color).
+
+Recordings are combined with the "Treemap Legend" section to specify colors for the treemap to use. In the legend section, there are entries for "All Activity" and "Overlaps". The colors associated with these entries can be changed by clicking on the colored square, then choosing a color from the popup. Each recording, as well as the "Timing Filter" can have its color changed in the same manner.
+
+![Color Picker Popup](http://placehold.it/200x200&text=(Placeholder))
+
+The "Timing Filter" is a special recording that is always running, but only shows trace data from the "latest X amount of time". The time window it shows can be changed from its menu.
+
+![Timing Filter Menu Options](http://placehold.it/200x200&text=(Placeholder))
+
