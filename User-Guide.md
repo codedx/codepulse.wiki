@@ -68,7 +68,7 @@ Each item in the package list has the following sections, listed from left to ri
 
  - **expand/collapse button** If the item has children in the package/group hierarchy, there will be a "+" button at the far left. Clicking the button expands the item's children. Clicking it again collapses the children.
  - **selection checkbox** Clicking this box selects the corresponding item and all of its children. Selected items are then displayed in the [treemap](#treemap).
- - **name** Displays the name of the package or group.
+ - **name** Displays the name of the package or group. Clicking the name also counts as clicking on the selection checkbox.
 
    > **Note:** In some cases, Code Pulse needs to make the distinction between "classes in package 'com.foo.bar'" and "classes in package 'com.foo.bar' and any of its subpackages". If there is the need to express the former ("classes in package 'com.foo.bar' but *not* its subpackages), Code Pulse will generate a "\<self\>" node to represent it, as a child of the package it represents.
  - **trace selection checkbox** This checkbox is used to determine which classes will be instrumented when tracing is in progress. Anything not checked here will not be considered for tracing. This is useful in case you picked a large `.war` file to trace, but it includes a lot of third-party dependencies that you don't care about. By default, Code Pulse will pick classes from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "Jars" group.
@@ -78,7 +78,26 @@ Each item in the package list has the following sections, listed from left to ri
  > **Note:** When the [treemap](#treemap) is in view, the percent coverage bars are collapsed; only the percent label is visible instead of the bar.
 
 ##Treemap
-**TODO**
+
+The treemap exists in a "drawer" that slides out from behind the [trace controls](#trace-controls). To "open the drawer," click on the button with the triangle icon in the [package list](#package-list)'s header. Initially, you will only see a prompt asking you to select items from the package list:
+
+![Blank Treemap](http://placehold.it/500x400&text=Blank+Treemap+(Placeholder))
+
+The selection of items in the [package list](#package-list) controls the contents of the treemap. No selection means no content. By selecting an item like `com.foo.bar` from the "Classes" group, the treemap will change to display a visualization of the packages, classes, and methods within `com.foo.bar`.
+
+[!Treemap](http://placehold.it/500x400&text=Treemap+(Placeholder))
+
+> **Note:** A [treemap](http://en.wikipedia.org/wiki/Treemapping) is a method for displaying hierarchical data by using nested rectangles. In Code Pulse's case, we display code; groups contain packages (and sometimes other groups), packages contain classes (and sometimes other packages), and classes contain methods. The groupings Code Pulse displays reflect this hierarchy.
+
+If you hover your mouse over the treemap, it will display a tool tip with more info about the particular "node" you are pointing to. At the very least, it will display some contextual information about where the node exists; for example, if you point to a method, the tool tip will show you what package and class that method belongs to. Also for methods, the tool tip's title shows the method's "signature" (i.e. `public void foo(Object, String)`) If a node has not been selected for tracing (see the "trace selection checkbox" in the [trace list](#trace-list) section), it is indicated in the tooltip.
+
+![Treemap Tooltip](http://placehold.it/500x200&text=Tooltip+(Placeholder))
+
+Once run-time tracing has begun, the tooltip will also display information about which [recordings](#recordings) have encountered that particular node.
+
+![Treemap Tooltip with Coverage](http://placehold.it/500x200&text=Tooltip2+(Placeholder))
+
+**Still more TODO**
 
 ##Trace Controls
 **TODO**
