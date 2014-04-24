@@ -11,3 +11,5 @@ The input file must be compressed folder containing `.class` files. Generally th
 To pick a file, you can use the "Browse" button to open up a file picker dialog, or you can simply drag a file straight from your file system to the "Drag a file here" area.
 
 Once you have filled in the form, click the "OK" button to submit it (or the "Cancel" button to clear the form). Code Pulse will start crunching the data, and send you to the [[Project Details Page|Exploring Projects]] while it works.
+
+Once the data is ready, the page will update to display it to you. At this point, you could choose to [[share your new project|Sharing Projects]]
