@@ -2,8 +2,6 @@
 
 Code Pulse is a code coverage tool that works on Java programs in real time, showing you what code was called, when it was called. 
 
-**TODO**
-
 #The Home Screen
 
 When you open Code Pulse, it displays a loading indicator while the underlying components are initialized. Once it is ready, you will see the main screen.
@@ -57,6 +55,16 @@ The [trace controls](#trace-controls) occupy the right-hand side of the screen.
 The [treemap](#treemap) is hidden in a "drawer" by default. There is a `<` button that appears in the right side of the package list's header area; clicking this button will cause the treemap to slide out from under the trace controls, partially covering the package list.
 
 To get to the trace details page, you can click one of the trace links in the [trace list](#trace-list). Also, after creating or importing a trace, Code Pulse will automatically send you to its corresponding details page.
+
+Aside from the three primary components, the trace details screen has a header area that holds several small (but important) components.
+
+At the left of the header, the trace's name is displayed. If the trace happens to have the same name as another trace, it will show a warning suggesting that you change the name. You can change a trace's name by clicking on its name display in this header area.
+
+Next to the name is the trace's creation date, and import date when it is applicable.
+
+The header also contains an "Export" button that can be used similarly to the one in the [trace list](#the-trace-list); it creates a file copy of the trace that can later be shared and imported.
+
+The "Traces" button in the header reveals the trace list, which can be used to navigate to other traces (just like the trace list on the [home screen](#the-home-screen) as well as to add or import traces.
 
 ##Package List
 
