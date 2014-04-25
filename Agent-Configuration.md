@@ -1,7 +1,7 @@
 "Tracing" (in Code Pulse's case) is the process of observing which methods are called in a Java application while that application is running. Starting the tracing process requires two primary steps:
 
  1. *Create a project in Code Pulse* - this lets Code Pulse figure out what it needs to know about the program it's about to observe, as well as how to represent it to you. See [[Creating Projects]].
- 2. *Connect the application to Code Pulse* - the application you want to observe needs to know how to tell Code Pulse about what it's doing. This section explains how to set that up.
+ 2. *Connect the application to Code Pulse* - the application you want to observe needs to know how to tell Code Pulse about what it's doing. This page explains how to set that up.
 
 Once you decide you want to trace a Java application, navigate to the project you created in Code Pulse, then find the "Start Tracing" button in the trace controls, and click it. The button will give way to a message saying that it is "waiting for a trace connection". This means that Code Pulse is ready to listen. The next step is to get your application to talk to it.
 Your Code Pulse installation should have come with an `agent.jar` file (generally located right next to the Code Pulse executable). The `agent.jar` is a special file that connects to your Java application, allowing it to communicate with Code Pulse. Connecting it to your program is done on the command line. Locate `agent.jar`, then create the following string:
@@ -25,7 +25,7 @@ For the purposes of this example, the "javaagent" string will be
 
     java "-javaagent:C:/Program Files/Code Pulse/agent.jar=localhost:8765" -jar myapp.jar
 
-If everything goes well, your application should start up and initiate a connection to Code Pulse. If the connection information was correct, Code Pulse will acknowledge the connection, and the "waiting for a trace connection" should be replaced with an "End Trace" button. Congratulations, you have successfully started a trace! As your application starts up, Code Pulse will start updating numbers and colors in the [trace details](#trace-details) screen, and will continue to do so as the application continues to run.
+If everything goes well, your application should start up and initiate a connection to Code Pulse. If the connection information was correct, Code Pulse will acknowledge the connection, and the "waiting for a trace connection" should be replaced with an "End Trace" button. Congratulations, you have successfully started a trace! As your application starts up, Code Pulse will start updating numbers and colors in the [[project details|Exploring Projects]] screen, and will continue to do so as the application continues to run.
 
 If something went wrong, you'll likely see an error message in the console when you try to run your app. Often times this happens because the connection information was wrong, or Code Pulse wasn't listening for any incoming connections at that time.
 
