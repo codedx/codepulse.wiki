@@ -1,3 +1,5 @@
+**Don't use this page. Start from [[Home]] and follow the "even longer version" section links.**
+
 #Overview
 
 Code Pulse is a code coverage tool that works on Java programs in real time, showing you what code was called, when it was called. 
@@ -174,4 +176,3 @@ Recordings are combined with the "Treemap Legend" section to specify colors for 
 The "Timing Filter" is a special recording that is always running, but only shows trace data from the "latest X amount of time". The time window it shows can be changed from its menu.
 
 ![Timing Filter Menu Options](http://placehold.it/200x200&text=(Placeholder))
-
