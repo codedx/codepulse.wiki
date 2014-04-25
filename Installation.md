@@ -13,3 +13,7 @@ For [[Agent Configuration]], `agent.jar` is right next to `codepulse.exe`.
 
 Run `codepulse` from the shell. You might need to add the executable flag first (`chmod +x codepulse`).
 For [[Agent Configuration]], `agent.jar` is right next to `codepulse`.
+
+---
+
+When you run Code Pulse, it'll take a couple of seconds to start up. Once it does, you're ready to [[create a trace|Creating Traces]]!
