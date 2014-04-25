@@ -1,3 +1,5 @@
+[![Build Status](https://travis-ci.org/secdec/codepulse.svg?branch=master)](https://travis-ci.org/secdec/codepulse)
+
 ### What is Code Pulse?
 
 **The short version:** Code Pulse is a code coverage tool that works by watching Java applications run, and showing you what those programs do, when they do it.
