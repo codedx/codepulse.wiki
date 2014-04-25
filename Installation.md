@@ -1,0 +1,15 @@
+Installing Code Pulse is simple. Code Pulse is distributed as a `.zip` file for downloading. Once you get the `.zip`, extract it to a folder of your choosing.
+
+**Windows**
+
+Just double-click `codepulse.exe`. That's it! 
+For [[Agent Configuration]], `agent.jar` is right next to `codepulse.exe`.
+
+**Mac**
+
+*TODO*
+
+**Linux**
+
+Run `codepulse` from the shell. You might need to add the executable flag first (`chmod +x codepulse`).
+For [[Agent Configuration]], `agent.jar` is right next to `codepulse`.
