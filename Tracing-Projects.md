@@ -6,7 +6,7 @@ This page describes the *trace controls* (found on the [[project details|Explori
 
 The trace controls are found on the right side of the project details page.
 
-![Trace Controls](http://placehold.it/200x500&text=Placeholder)
+[[resources/trace-controls.png]]
 
 When you visit the project details page, the most prominent section in the trace controls is the "Start Tracing" button. Clicking this tells Code Pulse to start listening for new tracing connections (see the Agent Configuration page). Once a tracing connection is established, Code Pulse can listen as new tracing information is sent through the connection. While tracing, the "Start Tracing" button is replaced with a "Stop Tracing" button. Clicking this will tell Code Pulse to close the tracing connection and stop listening for new data. Another way to stop tracing is to let the traced application close normally.
 
@@ -20,13 +20,13 @@ The "Timing Filter" represents methods that were traced within a recent time win
 
 Recordings are controls that you add, which run until you stop them. To start a recording, simply click the "Start a Recording" button. *(Note: the "Start a Recording" button is only available while tracing.)* New recordings are initially untitled. You can change a recording's name at any time via the recording's drop-down menu.
 
-![Recording Menu Open](http://placehold.it/200x200&text=(Placeholder))
+[[resources/trace-controls-options.png]]
 
 You can stop or delete existing recordings at any time, from their drop-down menu. Once a recording is stopped, it does not start again. Any new activity in the traced application will be ignored by that recording. A stopped recording remembers all activity that it saw while it was running, so it can still be selected to view its information. Deleting a recording completely removes it, and cannot be undone.
 
 By selecting a recording or the timing filter, the rest of the screen reacts, displaying information about the traced methods that were called during that recording. To select one, simply click on its name. The package list will update its "Percent Coverage" column to reflect the methods covered by the selected recording. (When there is no selection, the package list shows the percent coverage of the entire trace, regardless of recordings). The treemap will update its colors to indicate which of the displayed methods were traced during the selected recording. (If multiple recordings are selected, and a method was traced by more than one of them, the treemap will use the "Overlaps" color, rather than randomly choosing a recording's color). The treemap's tool tips will also show information about which recordings observed their respective methods.
 
-![Treemap with recordings selected and tooltip](http://placehold.it/500x500&text=Placeholder)
+[[resources/treemap-recording-selected.png]]
 
 ### During Tracing
 
@@ -36,4 +36,4 @@ Code Pulse is a code coverage tool, so of course it helps you see how many of th
 
 Your selections in the trace controls affect what coverage information is shown in the application inventory and the treemap. With no selections in the trace controls, Code Pulse will show you the grand total of coverage. When you select a recording or the timing filter, it switches over to show you the coverage information specific to that particular control. Selecting multiple controls will show the union set of coverage between your selections.
 
-![Coverage](http://placehold.it/500x500&text=Placeholder)
+[[resources/treemap-overlaps.png]]
