@@ -20,7 +20,7 @@ The "Timing Filter" represents methods that were traced within a recent time win
 
 Recordings are controls that you add, which run until you stop them. To start a recording, simply click the "Start a Recording" button. *(Note: the "Start a Recording" button is only available while tracing.)* New recordings are initially untitled. You can change a recording's name at any time via the recording's drop-down menu.
 
-[[resources/trace-controls-options.png]]
+[[resources/trace-controls-recording-options.png]]
 
 You can stop or delete existing recordings at any time, from their drop-down menu. Once a recording is stopped, it does not start again. Any new activity in the traced application will be ignored by that recording. A stopped recording remembers all activity that it saw while it was running, so it can still be selected to view its information. Deleting a recording completely removes it, and cannot be undone.
 
