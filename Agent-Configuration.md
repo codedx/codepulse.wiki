@@ -4,7 +4,7 @@
  2. *Connect the application to Code Pulse* - the application you want to observe needs to know how to tell Code Pulse about what it's doing. This page explains how to set that up.
 
 Once you decide you want to trace a Java application, navigate to the project you created in Code Pulse, then find the "Start Tracing" button in the trace controls, and click it. The button will give way to a message saying that it is "waiting for a trace connection". This means that Code Pulse is ready to listen. The next step is to get your application to talk to it.
-Your Code Pulse installation should have come with an `agent.jar` file (generally located right next to the Code Pulse executable). The `agent.jar` is a special file that connects to your Java application, allowing it to communicate with Code Pulse. Connecting it to your program is done on the command line. Locate `agent.jar`, then create the following string:
+Your Code Pulse installation should have come with an `agent.jar` file. You typically will not need to worry about this file, but if you need it you'll find a listing of its [[locations by platform here|Agent Configuration#agent.jar Locations]]. The `agent.jar` is a special file that connects to your Java application, allowing it to monitor the execution of the target program and communicate with Code Pulse. Connecting it to your program is done on the command line. Locate `agent.jar`, then create the following string:
 
     "-javaagent:</path/to/agent.jar>=localhost:<port>"
 
@@ -34,3 +34,12 @@ If something went wrong, you'll likely see an error message in the console when 
 Your application should appear to run exactly as it normally does. Communicating with Code Pulse does add some overhead, so expect some slow-down, especially when the application is CPU-intensive.
 
 Closing the application will cause the trace to end. Alternatively, you can click the "End Trace" button to tell your application to disconnect from Code Pulse but continue to run normally.
+
+### agent.jar Locations
+You'll find the `agent.jar` file that came with your copy of Code Pulse in the following location:
+
+- **Windows & Linux**: `agent.jar` is in the same root folder as `codepulse.exe`
+- **Mac**: `agent.jar` is packaged within the application bundle. To find it:
+ 1. From the Finder right click on the `Code Pulse` application entry and select "Show Package Contents"
+ 2. A new Finder window should popup listing the Code Pulse files
+ 3. Navigate to `Contents/Resources/app.nw` where you'll find the `agent.jar` file
