@@ -8,15 +8,13 @@ You haven't done any tracing on the project when it is first created, so at that
 
 At the top of the screen, the header contains a bunch of info.
 
-![Header](http://placehold.it/800x80&text=Placeholder)
-
-At the left of the header, the project's name is displayed. If the project happens to have the same name as another project, you'll see a warning suggesting that you change the name. You can change a project's name by clicking on its name display in this header area; type a new name in the text field that appears, then press enter.
-
-The "Export" link can be used to export a copy of your project for sharing, just like the export links in the [[project list|Managing Projects]].
-
-The "Options" menu contains a wait to change the "Agent Port Number". This is the port number that Code Pulse uses to listen for incoming tracer agent connections. More information about this on the [[Agent Configuration]] page.
+[[resources/project-header.png]]
 
 The "Projects" button slides the project list into view. You can use it to [[manage projects|Managing Projects]].
+
+To the right of the "Projects" button, the current project's name is displayed. If the project happens to have the same name as another project, you'll see a warning suggesting that you change the name. You can change a project's name by clicking on its name display in this header area, type a new name in the text field that appears, then press enter.
+
+The "Export" link can be used to export a copy of your project for sharing, just like the export links in the [[project list|Managing Projects]].
 
 ### The Application Inventory
 
@@ -43,15 +41,15 @@ A [treemap](http://en.wikipedia.org/wiki/Treemapping) is a visualization that di
 
 When you open the project details screen, the treemap is hidden in a "drawer", behind the [trace controls](#the-trace-controls). To "open" the drawer, click on the button with the triangle icon in the [application inventory](#the-application-inventory)'s header. Initially, the treemap will only show a prompt asking you to select items from the application inventory:
 
-![Blank Treemap](http://placehold.it/500x400&text=Placeholder)
+[[resources/treemap-empty.png]]
 
 The selection of items in the application inventory controls the contents of the treemap. No selection means no content. By selecting an item like `com.foo.bar` from the "Classes" group, the treemap will change to display a visualization of the packages, classes, and methods within `com.foo.bar`.
 
-![Treemap showing package selection](http://placehold.it/500x400&text=Placeholder)
+[[resources/treemap-populated.png]]
 
 Once you've selected something for the treemap to display, hovering the mouse over the treemap will display a tool tip with more info about the particular "node" you are pointing to. In all cases, it will display some contextual information about where the node exists; for example, if you point to a method, the tool tip will show you what package and class that method belongs to. Also for methods, the tool tip's title shows the method's "signature" (i.e. `public void foo(Object, String)`) If a node has not been selected for tracing (by the "trace selection check box" in the application inventory), it is indicated in the tool tip.
 
-![Treemap Tooltip](http://placehold.it/500x200&text=Placeholder)
+[[resources/treemap-tooltip-not-traced.png]]
 
 The area of each method displayed in the treemap is proportional to the number of [instructions](http://en.wikipedia.org/wiki/Java_bytecode_instruction_listings) in the method. Classes are sized to fit their children, and packages (and groups) are sized to fit their own children plus a small area to show their name.
 The name area is not always wide enough to fit the entire name. For example, a package named `com.example.foo.bar.example` may be displayed as "example" because the area wasn't wide enough to fit the entire text. You can always see the full text in the tool tip by mousing over the package's title area.
