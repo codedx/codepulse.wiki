@@ -1,5 +1,7 @@
 **Don't use this page. Start from [[Home]] and follow the "even longer version" section links.**
 
+![test](resources/test.png)
+
 #Overview
 
 Code Pulse is a code coverage tool that works on Java programs in real time, showing you what code was called, when it was called. 
