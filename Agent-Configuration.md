@@ -14,20 +14,22 @@ Replace the `</path/to/agent.jar>` with the actual path in your file system to w
 
 > **Advanced Users:** You could also change `localhost` to be an IP address. You could use this to run the traced application on one machine, and Code Pulse on another. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you could replace `localhost:<port>` with `192.168.55.55:8765`.
 
-Code Pulse offers some help with the "javaagent" string if you click the "How do I make a trace connection" link while Code Pulse is waiting for a trace connection. It makes an educated guess at the path to `agent.jar`, and fills in the `<port>` with the number it is currently using.
+Code Pulse offers some help with the "javaagent" string if you click the gear button while Code Pulse is waiting for a trace connection. It makes an educated guess at the path to `agent.jar`, incorporating the current `<port>` setting. You can even change the `<port>` setting using the textbox labeled "Agent Port Number".
 
-![Connection Help Popup](http://placehold.it/500x100&text=Connection+Help+(Placeholder))
+![Connection Settings Popup](resources/connection-settings-popup.png)
 
 Once you have determined your "javaagent" string, add it to the command that is used to run your Java application.
 
 For the purposes of this example, the "javaagent" string will be 
-`"-javaagent:C:/Program Files/Code Pulse/agent.jar=localhost:8765"` and the command that you would enter to run your Java application *without* tracing is `java -jar myapp.jar`. All you need to do to run the application *with* tracing is add the "javaagent" string as an extra argument in the command line:
+`"-javaagent:C:/CodePulse/agent.jar=localhost:8765"` and the command that you would enter to run your Java application *without* tracing is `java -jar myapp.jar`. All you need to do to run the application *with* tracing is add the "javaagent" string as an extra argument in the command line:
 
-    java "-javaagent:C:/Program Files/Code Pulse/agent.jar=localhost:8765" -jar myapp.jar
+    java "-javaagent:C:/CodePulse/agent.jar=localhost:8765" -jar myapp.jar
 
 If everything goes well, your application should start up and initiate a connection to Code Pulse. If the connection information was correct, Code Pulse will acknowledge the connection, and the "waiting for a trace connection" should be replaced with an "End Trace" button. Congratulations, you have successfully started a trace! As your application starts up, Code Pulse will start updating numbers and colors in the [[project details|Exploring Projects]] screen, and will continue to do so as the application continues to run.
 
-If something went wrong, you'll likely see an error message in the console when you try to run your app. Often times this happens because the connection information was wrong, or Code Pulse wasn't listening for any incoming connections at that time.
+If something went wrong, you'll likely see an error message in the console when you try to run your app. Most frequently, this happens because the connection information was wrong, or Code Pulse wasn't listening for any incoming connections at that time.
+
+![Connection error in console](resources/connection-error.png)
 
 Your application should appear to run exactly as it normally does. Communicating with Code Pulse does add some overhead, so expect some slow-down, especially when the application is CPU-intensive.
 
