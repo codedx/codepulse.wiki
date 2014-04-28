@@ -16,4 +16,4 @@ For [[Agent Configuration]], `agent.jar` is right next to `codepulse`.
 
 ---
 
-When you run Code Pulse, it'll take a couple of seconds to start up. Once it does, you're ready to [[create a trace|Creating Traces]]!
+When you run Code Pulse, it'll take a couple of seconds to start up. Once it does, you're ready to [[create a project|Creating Projects]]!
