@@ -4,7 +4,7 @@
  2. *Connect the application to Code Pulse* - the application you want to observe needs to know how to tell Code Pulse about what it's doing. This page explains how to set that up.
 
 Once you decide you want to trace a Java application, navigate to the project you created in Code Pulse, then find the "Start Tracing" button in the trace controls, and click it. The button will give way to a message saying that it is "waiting for a trace connection". This means that Code Pulse is ready to listen. The next step is to get your application to talk to it.
-Your Code Pulse installation should have come with an `agent.jar` file. You typically will not need to worry about this file, but if you need it you'll find a listing of its [[locations by platform here|Agent Configuration#agent.jar Locations]]. The `agent.jar` is a special file that connects to your Java application, allowing it to monitor the execution of the target program and communicate with Code Pulse. Connecting it to your program is done on the command line. Locate `agent.jar`, then create the following string:
+Your Code Pulse installation should have come with an `agent.jar` file. You typically will not need to worry about this file, but if you need it you'll find a listing of its [[locations by platform here|Agent-Configuration#agent.jar-locations]]. The `agent.jar` is a special file that connects to your Java application, allowing it to monitor the execution of the target program and communicate with Code Pulse. Connecting it to your program is done on the command line. Locate `agent.jar`, then create the following string:
 
     "-javaagent:</path/to/agent.jar>=localhost:<port>"
 
