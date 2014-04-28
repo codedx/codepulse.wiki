@@ -1,6 +1,8 @@
 ### What is Code Pulse?
 Code Pulse is a real-time code coverage tool. It works by monitoring Java applications while they run, keeps track of coverage data, and shows you what's being called and when.
 
+![Code Pulse in action](resources/code-pulse-in-action.png)
+
 ### Quick Start
 
  1. [[Install Code Pulse|Installation]]
