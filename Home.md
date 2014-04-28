@@ -1,24 +1,15 @@
 ### What is Code Pulse?
+Code Pulse is a real-time code coverage tool. It works by monitoring Java applications while they run, keeps track of coverage data, and shows you what's being called and when.
 
-**The short version:** Code Pulse is a code coverage tool that works by watching Java applications run, and showing you what those programs do, when they do it.
+### Quick Start
 
-**The slightly longer version:** When you want to know what your Java-based application is doing, Code Pulse runs alongside that program, monitoring the methods it calls. Code Pulse keeps track of which methods were called (code coverage) and displays them to you visually, updating as new methods are called. It's code coverage in real time!
-
-### How do I use Code Pulse?
-
-**The short version:**
-
- - Install Code Pulse
+ 1. [[Install Code Pulse|Installation]]
  - Run Code Pulse
- - Create a project in Code Pulse
- - Connect your Java application to the project you created
- - Watch as Code Pulse traces your application
+ - [[Create a project in Code Pulse|Creating Projects]]
+ - [[Connect your Java application to the project you created|Agent Configuration]]
+ - [[Watch as Code Pulse traces your application|Tracing Projects]]
 
-**The slightly longer version:**
-
-From zero to hero, the [[Quick Start Guide]] walks you through a real-world example of how to use Code Pulse.
-
-**The even longer version:**
+##Detailed Overview
 
 For a more detailed view into how to use  Code Pulse, consult these pages:
 
