@@ -7,7 +7,7 @@ For [[Agent Configuration]], `agent.jar` is right next to `codepulse.exe`.
 
 **Mac**
 
-*TODO*
+Optionally move the "Code Pulse" application from the extracted directory to your Applications folder. Double-click the "Code Pulse" app to start it.
 
 **Linux**
 
