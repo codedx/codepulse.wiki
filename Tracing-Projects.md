@@ -12,11 +12,13 @@ When you visit the project details page, the most prominent section in the trace
 
 Below the "Start/Stop Tracing" button, you will find the *treemap legend*, *timing filter*, and *recordings*. Each of these controls have a similar purpose, though their interactions differ slightly from each other. They each remember which methods were traced during their respective lifespans. Each is associated with a color. When selected, methods that were traced during the selected control's lifespan become highlighted in the treemap with that color. 
 
-To change a control's associated color, click on the color swatch (the square next to its name) to open a color chooser popup. Once you find a color that you like, click the "OK" button. Clicking the "Cancel" button, or anywhere outside the popup will close the popup and set the color back to whatever it was before you opened the color chooser.
+To change a control's associated color, click on the color swatch (the square next to its name) to open a color chooser popup. Once you find a color that you like, click the *OK* button. Clicking the *Cancel* button, or anywhere outside the popup will close the popup and set the color back to whatever it was before you opened the color chooser.
 
-"All Activity" and "Overlaps" are always implicitly selected. The "All Activity" color is used as the default color for any method that was traced *ever*. If other selections are made, the "All Activity" color gives way to those other selections, and fades away to become less prominent. The "Overlaps" color is used when a method was traced by multiple selected recordings.
+If you ever want to go back to the default colors, you can use the *Reset colors* button at the bottom of the area.
 
-The "Timing Filter" represents methods that were traced within a recent time window, for example, the "latest 10 seconds". It has a drop-down menu that allows you to select different time windows by clicking.
+*All Activity* and *Overlaps* are always implicitly selected. The *All Activity* color is used as the default color for any method that was traced. If other selections are made, the *All Activity* color gives way to those other selections, and fades away to become less prominent. The *Overlaps* color is used when a method was traced by multiple selected recordings.
+
+The *Timing Filter* represents methods that were traced within a recent time window, for example, the "latest 10 seconds". It has a drop-down menu that allows you to select different time windows by clicking.
 
 Recordings are controls that you add, which run until you stop them. To start a recording, simply click the "Start a Recording" button. *(Note: the "Start a Recording" button is only available while tracing.)* New recordings are initially untitled. You can change a recording's name at any time via the recording's drop-down menu.
 
