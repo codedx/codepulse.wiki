@@ -58,4 +58,4 @@ Once you've started tracing, the treemap will start reacting to the new informat
 
 ### The Trace Controls
 
-The trace controls are found on the right-hand side of the project details screen. They provide a means on starting and stopping trace connections, as well as interacting with recordings. To learn how to use the trace controls, read up on [[Tracing Projects]].
+The trace controls are found on the right-hand side of the project details screen. They provide a means of controlling what is highlighted on the treemap during a trace as well organizing trace activity into *Recordings*. To learn how to use the trace controls, read up on [[Tracing Projects]].
