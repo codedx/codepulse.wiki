@@ -8,9 +8,8 @@ Installing Code Pulse is simple. Code Pulse is distributed as a `.zip` file for 
  - Optionally move the `Code Pulse` application from the extracted directory to your Applications folder
  - Double-click the `Code Pulse` app to start it.
 - Linux
- - If you're running a 64-bit system, make sure you install the 32-bit lib. On Ubuntu you do it by running `sudo apt-get install ia32-libs` from the command line.
+ - Until such time that we have deb/rpm package of Code Pulse the easiest way to get all the dependencies installed is to install the **32-bit** version of Google's Chrome on your system.
  - Run `codepulse` from the shell. You might need to add the executable flag first (`chmod +x codepulse`).
- - If you run into dependency related issues, the easiest way to address this for now is to install Chrome on your system which will bring with it all the dependencies that Code Pulse needs on your system.
 
 When you run Code Pulse, it'll take a couple of seconds to start up. Once it does, you're ready to [[create a project|Creating Projects]]!
 
