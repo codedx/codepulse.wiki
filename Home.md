@@ -11,7 +11,7 @@ Code Pulse is a real-time code coverage tool. It works by monitoring Java applic
  - [[Connect your Java application to the project you created|Agent Configuration]]
  - [[Watch as Code Pulse traces your application|Tracing Projects]]
 
-If you're looking to test the water with a sample application, We recommend using the [OWASP Webgoat](https://www.owasp.org/index.php/Category:OWASP_WebGoat_Project) or [WAVSEP](https://code.google.com/p/wavsep/) projects.
+If you're looking to test the water with a sample application, we recommend using the [OWASP Webgoat](https://www.owasp.org/index.php/Category:OWASP_WebGoat_Project) or [WAVSEP](https://code.google.com/p/wavsep/) projects.
 
 ##Detailed Overview
 
