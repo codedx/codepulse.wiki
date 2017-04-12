@@ -1,3 +1,5 @@
+## Installing
+
 Installing Code Pulse is simple. Code Pulse is distributed as a `.zip` file for downloading. Once you get the `.zip`, extract it to a folder of your choosing.
 
 - Windows
@@ -11,7 +13,7 @@ Installing Code Pulse is simple. Code Pulse is distributed as a `.zip` file for 
 
 When you run Code Pulse, it'll take a couple of seconds to start up. Once it does, you're ready to [[create a project|Creating Projects]]!
 
-##Troubleshooting
+## Troubleshooting
 
 If a problem occurs during the application startup or runtime, the application log might provide additional insight into the problem. To see the application log, start Code Pulse from the command line with the `--log` flag. This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
 
