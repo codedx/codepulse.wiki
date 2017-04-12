@@ -1,5 +1,3 @@
-##Installation
-
 Installing Code Pulse is simple. Code Pulse is distributed as a `.zip` file for downloading. Once you get the `.zip`, extract it to a folder of your choosing.
 
 - Windows
