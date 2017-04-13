@@ -2,7 +2,7 @@ In this section you'll find a description of how to trace a project and interact
 
 > **Note:** This page assumes you know how to run your Java application in "tracing" mode. To learn how to do this, check out the [[Agent Configuration]] section. It also mentions the treemap and application inventory, which are introduced on the [[Exploring Projects]] section.
 
-###Initializing a Trace
+### Initializing a Trace
 The first step in initializing a new trace is to configure Code Pulse to monitor your target application using the Code Pulse agent. Instructions on how to do so are provided in the [[Agent Configuration]] section.
 
 With both Code Pulse and the target application configured, you should be ready to startup the target application. If the agent connects successfully to your running Code Pulse instance, you'll see the following notification popup on your screen:
@@ -38,7 +38,7 @@ The right side of the Project Details page is dedicated to the treemap and trace
 
 At the top of the trace controls sidebar you will find the *Treemap Legend* area followed by the *Recordings* area. 
 
-####Treemap Legend
+#### Treemap Legend
 As methods are called or JSP files visited, the treemap will flash highlight the corresponding node to indicate the real-time activity. In addition, these methods and/or JSP files that have been visited are then flagged as covered and get the *All Activity* color from the *Treemap Legend*. This color can be changed by clicking on the color swatch to the left of the *All Activity* text (see the "Colors" subsection for details on how to do so).
 
 By default all the activity from the start of the strace is highlighted in the treemap for the currently selected code groupings. However, as needed you can elect to highlight trace activity from a number of different timing options by clicking on the activity ticker icon to the right of the *All Activity* legend entry.
@@ -47,7 +47,7 @@ By default all the activity from the start of the strace is highlighted in the t
 
 When multiple recordings (described in the "Recordings" subsection a few paragraphs down) are selected, the overlapping coverage is highlighted using the *Overlaps* color from the legend. Similar to all colored options, you can set a different color for overlapping nodes.
 
-####Recordings
+#### Recordings
 To enable trace activity organization, *Recordings* are made available to the user. Just like with an A/V recording, the trace recording will keep a record of coverage activity from the moment you create a recording to the moment you stop it.
 
 To start a recording, simply click the *Start a Recording* button. *(Note: the Start a Recording button is only enabled while tracing.)* New recordings are initially untitled. You can change a recording's name at any time via the recording's drop-down menu.
@@ -60,7 +60,7 @@ By selecting a recording the rest of the screen reacts displaying information ab
 
 [[resources/treemap-recording-selected.png]]
 
-####Colors
+#### Colors
 
 To change a control's associated color, click on the color swatch (the colored square next to its name) to open a color chooser popup. Once you find a color that you like, click the *OK* button. Clicking the *Cancel* button, or anywhere outside the popup will close the popup and set the color back to whatever it was before you opened the color chooser.
 
