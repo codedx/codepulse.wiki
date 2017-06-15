@@ -20,7 +20,7 @@ Code Pulse offers some help with the "javaagent" string if you click the gear bu
 
 Once you have determined your "javaagent" string, add it to the command that is used to run your Java application.
 
-For the purposes of this example, the "javaagent" string will be 
+For the purposes of this example, the "javaagent" string will be
 `"-javaagent:C:/CodePulse/agent.jar=localhost:8765"` and the command that you would enter to run your Java application *without* tracing is `java -jar myapp.jar`. All you need to do to run the application *with* tracing is add the "javaagent" string as an extra argument in the command line:
 
     java "-javaagent:C:/CodePulse/agent.jar=localhost:8765" -jar myapp.jar
@@ -39,7 +39,7 @@ Closing the application will cause the trace to end. Alternatively, you can clic
 You'll find the `agent.jar` file that came with your copy of Code Pulse in the following location:
 
 - **Windows & Linux**: `agent.jar` is in the same root folder as `codepulse.exe`
-- **Mac**: `agent.jar` is packaged within the application bundle. To find it:
+- **macOS**: `agent.jar` is packaged within the application bundle. To find it:
  1. From the Finder right click on the `Code Pulse` application entry and select "Show Package Contents"
  2. A new Finder window should popup listing the Code Pulse files
  3. Navigate to `Contents/Resources/app.nw` where you'll find the `agent.jar` file
