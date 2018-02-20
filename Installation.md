@@ -1,27 +1,40 @@
-## Installing
+# Code Pulse Application Installation
 
-Installing Code Pulse is simple. Code Pulse is distributed as a `.zip` file for downloading. Once you get the `.zip`, extract it to a folder of your choosing.
+Code Pulse is distributed as either a Windows Installer file or a `.zip` file for downloading.
 
-- Windows
-	- Just double-click `codepulse.exe`
-- macOS
-	- Optionally move the `Code Pulse` application from the extracted directory to your Applications folder
-	- Double-click the `Code Pulse` app to start it
-- Linux
-	- Until such time that we have deb/rpm package of Code Pulse the easiest way to get all the dependencies installed is to install the **32-bit** version of Google's Chrome on your system
-	- Run `codepulse` from the shell. You might need to add the executable flag first (`chmod +x codepulse`).
+## Windows Installation
+On Windows, Code Pulse is distributed as a Windows Installer file. Download and run `CodePulse.Windows.exe` to start the installation.
 
-When you run Code Pulse, it'll take a couple of seconds to start up. Once it does, you're ready to [[create a project|Creating Projects]]!
+![code-pulse-windows-installer.png](resources/code-pulse-windows-installer.png)
 
-## Troubleshooting
+Agree to the license terms and conditions by checking the box, and then click Install. The installer may prompt to run with elevated permissions. If you are running a 64-bit version of Windows, the installation program will copy the 64-bit version of Code Pulse to your Program Files folder. Otherwise, the installer will copy the 32-bit version of Code Pulse to your Program Files folder. When the installation completes, you will see the "Installation Successfully Completed" message shown below. 
 
-If a problem occurs during the application startup or runtime, the application log might provide additional insight into the problem. To see the application log, start Code Pulse from the command line with the `--log` flag. This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
+![code-pulse-windows-installer-complete.png](resources/code-pulse-windows-installer-complete.png)
 
-To run the application from the command line on macOS you'll need to navigate into the application folder via the command line. So from Terminal do the following:
+Run `C:\Program Files\Code Pulse\codepulse.exe` to start Code Pulse. It will take a couple of seconds to start up. Once it does, you're ready to [create a project](Creating-Projects.md). If a problem occurs during startup, the application log might provide additional insight into the problem. To see the application log, run Code Pulse with the `--log` flag (`C:\Program Files\Code Pulse\codepulse.exe --log`). This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
 
-```bash
-/Applications/Code\ Pulse.app/Contents/MacOS/nwjs --log
-```
-Substitute the `Applications` folder with the one hosting the Code Pulse app.
+To uninstall Code Pulse, locate the "Code Pulse" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
 
-Additionally, on macOS, you may get an error indicating that "Code Pulse can’t be opened because it is from an unidentified developer." If this happens, right-click the `Code Pulse` app and hold the `control` key on your keyboard while clicking open to add an exception.
+![code-pulse-windows-uninstall.png](resources/code-pulse-windows-uninstall.png)
+
+## macOS Installation
+On macOS, Code Pulse is distributed as a `.zip` file. Download the `.zip`, extract it to a folder of your choosing, and run the `Code Pulse` application. You can optionally move the application from the extracted directory to your Applications folder.
+
+When your run Code Pulse, you may get an error indicating that "Code Pulse can’t be opened because it is from an unidentified developer." If this happens, right-click the `Code Pulse` app and hold the `control` key on your keyboard while clicking open to add an exception. 
+
+If a problem occurs during startup, the application log might provide additional insight into the problem. To run the application from the command line, you'll need to navigate to the application folder via the command line. So, if you copied Code Pulse to the `Applications` folder, from Terminal do the following:
+
+`/Applications/Code\ Pulse.app/Contents/MacOS/nwjs --log`
+
+Once Code Pulse is running, you're ready to [create a project](Creating-Projects.md).
+
+## Linux Installation
+On Linux, Code Pulse is distributed as a `.zip` file. Download the `.zip` and extract it to a folder of your choosing. You'll need to make sure that you can run NW.js applications before running codepulse.
+
+Run `codepulse` from the shell. You might need to add the executable flag first (`chmod +x codepulse`).
+
+Once Code Pulse is running, you're ready to [create a project](Creating-Projects.md). 
+
+# Code Pulse Tracer Installation
+
+Refer to the [Agent Configuration](Agent-Configuration.md) page for details on how to setup the tracer for your application.

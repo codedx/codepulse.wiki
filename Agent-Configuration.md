@@ -1,45 +1,109 @@
-"Tracing" (in Code Pulse's case) is the process of observing which methods are called in a Java application while that application is running. Starting the tracing process requires two primary steps:
+# Agent Configuration
 
- 1. *Create a project in Code Pulse* - this lets Code Pulse figure out what it needs to know about the program it's about to observe, as well as how to represent it to you. See [[Creating Projects]].
+"Tracing" (in Code Pulse's case) is the process of observing which methods are called in a Java or .NET Framework application while that application is running. Starting the tracing process requires two primary steps:
+
+ 1. *Create a project in Code Pulse* - this lets Code Pulse figure out what it needs to know about the program it's about to observe, as well as how to represent it to you. See [Creating Projects](Creating-Projects.md).
  2. *Connect the application to Code Pulse* - the application you want to observe needs to know how to tell Code Pulse about what it's doing. This page explains how to set that up.
 
-Once you decide you want to trace a Java application, navigate to the project you created in Code Pulse, then find the "Start Tracing" button in the trace controls, and click it. The button will give way to a message saying that it is "waiting for a trace connection". This means that Code Pulse is ready to listen. The next step is to get your application to talk to it.
-Your Code Pulse installation should have come with an `agent.jar` file. You typically will not need to worry about this file, but if you need it you'll find a listing of its [[locations by platform here|Agent-Configuration#agentjar-locations]]. The `agent.jar` is a special file that connects to your Java application, allowing it to monitor the execution of the target program and communicate with Code Pulse. Connecting it to your program is done on the command line. Locate `agent.jar`, then create the following string:
-
-    "-javaagent:</path/to/agent.jar>=localhost:<port>"
-
-Replace the `</path/to/agent.jar>` with the actual path in your file system to where you found `agent.jar`. Replace `<port>` with a port number. The port that Code Pulse is expecting can be found and changed via the "Options" menu at the top of the trace details screen. When you first install Code Pulse, it will probably be 8765. The port number choice is mostly arbitrary; as long as the `<port>` you use in the "javaagent" string is the same as the one Code Pulse expects, it should work.
-
-> **Note:** on some operating systems, port numbers below 1024 require higher permissions to use. Also, try to avoid ports that are already in use. For example, a web server might be using port 8080, so you wouldn't want to use port 8080 as the `<port>`.
-
-> **Advanced Users:** You could also change `localhost` to be an IP address. You could use this to run the traced application on one machine, and Code Pulse on another. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you could replace `localhost:<port>` with `192.168.55.55:8765`.
-
-Code Pulse offers some help with the "javaagent" string if you click the gear button while Code Pulse is waiting for a trace connection. It makes an educated guess at the path to `agent.jar`, incorporating the current `<port>` setting. You can even change the `<port>` setting using the textbox labeled "Agent Port Number".
+Once you decide you want to trace an application, navigate to the project you created in Code Pulse. The next step is to get your application to talk to it using the Code Pulse port that's displayed in the Settings window that opens when you click the gear button in the upper right corner.  
 
 ![Connection Settings Popup](resources/connection-settings-popup.png)
 
-Once you have determined your "javaagent" string, add it to the command that is used to run your Java application.
+You can specify a different port number using the "Agent Port Number" textbox. The port number choice is mostly arbitrary; as long as you specify the same port when you start tracing your application.
 
-For the purposes of this example, the "javaagent" string will be
+> **Note:** on some operating systems, port numbers below 1024 require higher permissions to use. Also, try to avoid ports that are already in use. For example, a web server might be using port 8080, so you wouldn't want to use port 8080 as the Code Pulse port.
+
+## Java Agent Configuration
+
+Your Code Pulse installation comes with an `agent.jar` file, which is a special file that connects to your Java application, allowing it to monitor the execution of the target program and communicate with Code Pulse. Connecting it to your program is done on the command line. 
+
+First, locate `agent.jar`. On Windows, `agent.jar` is under the "C:\Program Files\Code Pulse\tracers\java" folder. On Linux, `agent.jar` is in the same root folder as the Code Pulse application. On macOS, `agent.jar` is packaged within the application bundle and is accessible by right-clicking the Code Pulse application entry, selecting Show Package Contents, and navigating to the Contents/Resources/app.nw folder.
+
+Create the following string, replacing the `</path/to/agent.jar>` with the actual path in your file system to where you found `agent.jar` and replacing the `<port>` with the port number Code Pulse expects to use.
+ 
+    "-javaagent:</path/to/agent.jar>=localhost:<port>"
+
+The Settings window shows an example javaagent string in the Settings for Java section. 
+
+> **Advanced Users:** You could also change `localhost` to be an IP address. You could use this to run the traced application on one machine, and Code Pulse on another. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you could replace `localhost:<port>` with `192.168.55.55:8765`.
+
+Once you have determined your "javaagent" string, add it as the first argument to the command that is used to run your Java application.
+
+For this example, the "javaagent" string will be
 `"-javaagent:C:/CodePulse/agent.jar=localhost:8765"` and the command that you would enter to run your Java application *without* tracing is `java -jar myapp.jar`. All you need to do to run the application *with* tracing is add the "javaagent" string as an extra argument in the command line:
 
     java "-javaagent:C:/CodePulse/agent.jar=localhost:8765" -jar myapp.jar
 
-If everything goes well, your application should start up and initiate a connection to Code Pulse. If the connection information was correct, Code Pulse will acknowledge the connection, and the "waiting for a trace connection" should be replaced with an "End Trace" button. Congratulations, you have successfully started a trace! As your application starts up, Code Pulse will start updating numbers and colors in the [[project details|Exploring Projects]] screen, and will continue to do so as the application continues to run.
+If everything goes well, your application should start up and initiate a connection to Code Pulse. You can start the trace by clicking the "this project" link in the following notification popup on your screen:
 
-If something went wrong, you'll likely see an error message in the console when you try to run your app. Most frequently, this happens because the connection information was wrong, or Code Pulse wasn't listening for any incoming connections at that time.
+![trace connected](resources/trace-connected-status.png)
 
-![Connection error in console](resources/connection-error.png)
+If something went wrong, you might see an error message in the console when you try to run your app. You may also find additional details in the error log, which you can enable by adding “;log=<log file>” at the end of the java agent argument to java, specifying a location to store the log file. 
+
+    java "-javaagent:C:/CodePulse/agent.jar=localhost:8765;log=error.log" -jar myapp.jar
 
 Your application should appear to run exactly as it normally does. Communicating with Code Pulse does add some overhead, so expect some slow-down, especially when the application is CPU-intensive.
 
-Closing the application will cause the trace to end. Alternatively, you can click the "End Trace" button to tell your application to disconnect from Code Pulse but continue to run normally.
+Closing the application will cause the trace to end. Alternatively, you can click the "Stop Tracing" button to tell your application to disconnect from Code Pulse but continue to run normally.
 
-### agent.jar Locations
-You'll find the `agent.jar` file that came with your copy of Code Pulse in the following location:
+![trace stop](resources/trace-stop-button.png)
 
-- **Windows & Linux**: `agent.jar` is in the same root folder as `codepulse.exe`
-- **macOS**: `agent.jar` is packaged within the application bundle. To find it:
- 1. From the Finder right click on the `Code Pulse` application entry and select "Show Package Contents"
- 2. A new Finder window should popup listing the Code Pulse files
- 3. Navigate to `Contents/Resources/app.nw` where you'll find the `agent.jar` file
+See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
+
+## .NET Framework Agent Configuration
+
+On Windows, Code Pulse supports .NET Framework tracing. Your Code Pulse installation comes with the `CodePulse.DotNet.Tracer.Bundle.exe` installation program found in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. Run `CodePulse.DotNet.Tracer.Bundle.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application, which is a special program that connects to your .NET Framework application, allowing it to monitor program execution and communicate with Code Pulse.
+
+![code pulse .net tracer setup](resources/code-pulse-dotnet-tracer-installer.png) 
+
+Agree to the license terms and conditions by checking the box, and then click Install. The installer may prompt to run with elevated permissions. On a 32-bit version of Windows, the installation program installs `CodePulse.DotNet.Tracer.exe` to the "C:\Program Files\Code Pulse .NET Tracer" folder. On a 64-bit version of Windows, the installation program installs `CodePulse.DotNet.Tracer.exe` to the "C:\Program Files (x86)\Code Pulse .NET Tracer" folder.
+
+To uninstall Code Pulse, locate the "Code Pulse .NET Tracer" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
+
+![code-pulse-dotnet-tracer-uninstall.png](resources/code-pulse-dotnet-tracer-uninstall.png)
+
+The Code Pulse .NET Tracer supports two modes: App Profiling and IIS Web App Profiling. The Code Pulse Settings window contains example usages of each mode. 
+
+> **Note:** For a detailed usage statement, run `CodePulse.DotNet.Tracer.exe` with the `-?` command line argument.
+
+### IIS Web App Profiling
+
+The `-IIS` switch enables the IIS Web App Profiling mode, which requires values for the `-TargetDir` and `-IISAppPoolIdentity` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765.
+
+To make a new trace connection for an IIS-based .NET Framework program, run an elevated Command Prompt and enter the following command by replacing `<port>` with the port number Code Pulse expects to use (e.g., 8765), `<targetdir>` with the path to the web application binaries (e.g., C:\inetpub\wwwroot\mywebapp\bin), and `<domain\username>` with the application pool identity of the web application (e.g., IIS AppPool\DefaultAppPool):  
+
+	CodePulse.DotNet.Tracer.exe -IIS "-TargetDir:<targetdir>" "-IISAppPoolIdentity:<domain\username>" -CodePulsePort:<port>
+
+> **Advanced Users:** You could also specify the `-CodePulseHost:<host>` command line argument, replacing `<host>` with the IP address of a machine running Code Pulse on the port specified by the `-CodePulsePort` parameter. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you would specify the `-CodePulseHost:192.168.55.55` and `-CodePulsePort:8765` command line arguments.
+
+Assuming an IIS .NET Framework web application named ContosoU located at C:\inetput\wwwroot\contosou using the DefaultAppPool identity, the following Code Pulse .NET Tracer command will connect the application to Code Pulse:
+
+	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" -IIS -TargetDir:C:\inetpub\wwwroot\contosou\bin "-IISAppPoolIdentity:IIS AppPool\DefaultAppPool"
+
+The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, select a project, wait for the connection, and start a trace" message. Once the trace is started, the World Wide Web Publishing Service will restart to bring the trace online.
+
+![code-pulse-iis-trace.png](resources/code-pulse-iis-trace.png) 
+
+The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored alongside `CodePulse.DotNet.Tracer.exe`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+
+See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
+
+Stopping the World Wide Web Publishing Service will cause the trace to end. Alternatively, you can click the "Stop Tracing" button to tell your application to disconnect from Code Pulse but continue to run normally.
+
+![trace stop](resources/trace-stop-button.png)
+
+### App Profiling
+
+When the `-IIS` switch is not specified, the Code Pulse .NET Tracer application runs in App Profiling mode. This requires values for the `-Target` and `-SendVisitPointsTimerInterval` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765.
+
+To make a new trace connection for an executable .NET Framework program, enter the following command by replacing `<port>` with the port number Code Pulse expects to use (e.g., 8765), `<targetpath>` with the path to the .NET Framework executable (e.g., c:\apps\myapp.exe), and `<milliseconds>` with a value greater than 0 (e.g., 1000).
+
+	CodePulse.DotNet.Tracer.exe "-Target:<targetpath>" -SendVisitPointsTimerInterval:<milliseconds> -CodePulsePort:<port>
+
+> **Advanced Users:** You could also specify the `-CodePulseHost:<host>` command line argument, replacing `<host>` with the IP address of a machine running Code Pulse on the port specified by the `-CodePulsePort` parameter. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you would specify the `-CodePulseHost:192.168.55.55` and `-CodePulsePort:8765` command line arguments.
+
+The value of `-SendVisitPointsTimerInterval` determines the number of milliseconds the Code Pulse .NET Tracer must wait before sending code coverage data to Code Pulse. 
+
+See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
+
+If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored alongside `CodePulse.DotNet.Tracer.exe`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
