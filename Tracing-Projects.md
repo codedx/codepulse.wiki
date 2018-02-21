@@ -1,4 +1,4 @@
-#Tracing Projects
+# Tracing Projects
 
 In this section you'll find a description of how to trace a project and interact with Code Pulse during a trace.
 

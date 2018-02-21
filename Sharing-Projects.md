@@ -1,4 +1,4 @@
-#Sharing Projects
+# Sharing Projects
 
 Projects can be shared. Once you create a project you can export traces by clicking the "export" links in either the [project list](Managing-Projects.md) or the [project details page](Exploring-Projects.md). Exported projects have a `.pulse` file extension. 
 

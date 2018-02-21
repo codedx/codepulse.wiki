@@ -1,8 +1,8 @@
- - [[Home]]
- - [[Installation]]
- - [[Creating Projects]]
- - [[Sharing Projects]]
- - [[Managing Projects]]
- - [[Exploring Projects]]
- - [[Agent Configuration]]
- - [[Tracing Projects]]
+ - [Home](Home.md)
+ - [Installation](Installation.md)
+ - [Creating Projects](Creating-Projects.md)
+ - [Sharing Projects](Sharing-Projects.md)
+ - [Managing Projects](Managing-Projects.md)
+ - [Exploring Projects](Exploring-Projects.md)
+ - [Agent Configuration](Agent-Configuration.md)
+ - [Tracing Projects](Tracing-Projects.md)

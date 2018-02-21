@@ -1,4 +1,4 @@
-#Managing Projects
+# Managing Projects
 
 As you create and import projects, they will be added into the "project list". Using the project list, you can navigate between projects, export them for sharing, and delete them.
 

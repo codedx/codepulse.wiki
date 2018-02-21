@@ -1,4 +1,4 @@
-#Exploring Projects
+# Exploring Projects
 
 When you create or import a project, Code Pulse will send you to a screen where it can show you its initial findings. You can also navigate to any project using the project list.
 
@@ -35,7 +35,7 @@ Each item in the application inventory has the following sections, listed from l
  
  - **trace selection check box** This check box is used to determine which classes will be instrumented when tracing is in progress. Anything not checked here will not be considered for tracing. This is useful in case you picked a large `.war` file to create your project, but it includes a lot of third-party dependencies that you don't actually want to trace. By default, Code Pulse will pick classes from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "Jars" group.
  - **method count** Shows the total number of methods found within the package/group and any of its children.
- - **percent coverage** A bar chart that shows the percentage of methods that have been encountered by the trace (affected by selections in the [trace controls](#trace-controls)) While the trace is running, these bars will generally grow, as methods in the program are encountered.
+ - **percent coverage** A bar chart that shows the percentage of methods that have been encountered by the trace (affected by selections in the [trace controls](#the-trace-controls)) While the trace is running, these bars will generally grow, as methods in the program are encountered.
 
  > **Note:** When the [treemap](#the-treemap) is in view, the percent coverage bars are collapsed; only the percent label is visible instead of the bar.
 
@@ -55,7 +55,7 @@ Once you've selected something for the treemap to display, hovering the mouse ov
 
 ![treemap tooltip](resources/treemap-tooltip-not-traced.png)
 
-The area of each method displayed in the treemap is proportional to the number of [instructions](http://en.wikipedia.org/wiki/Java_bytecode_instruction_listings) in the method. Classes are sized to fit their children, and packages (and groups) are sized to fit their own children plus a small area to show their name.
+The area of each method displayed in the treemap is proportional to the number of instructions ([Java instructions](http://en.wikipedia.org/wiki/Java_bytecode_instruction_listings) or [.NET Framework instructions](https://en.wikipedia.org/wiki/List_of_CIL_instructions)) in the method. Classes are sized to fit their children, and packages (and groups) are sized to fit their own children plus a small area to show their name.
 The name area is not always wide enough to fit the entire name. For example, a package named `com.example.foo.bar.example` may be displayed as "example" because the area wasn't wide enough to fit the entire text. You can always see the full text in the tool tip by mousing over the package's title area.
 
 Once you've started tracing, the treemap will start reacting to the new information that Code Pulse finds. To learn more about what happens, check out the [Tracing Projects](Tracing-Projects.md) page.

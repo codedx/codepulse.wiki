@@ -52,7 +52,11 @@ See [tracing projects](Tracing-Projects.md) for how to trace a project and inter
 
 ## .NET Framework Agent Configuration
 
-On Windows, Code Pulse supports .NET Framework tracing. Your Code Pulse installation comes with the `CodePulse.DotNet.Tracer.Bundle.exe` installation program found in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. Run `CodePulse.DotNet.Tracer.Bundle.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application, which is a special program that connects to your .NET Framework application, allowing it to monitor program execution and communicate with Code Pulse.
+Code Pulse supports .NET Framework tracing on Windows. Code Pulse includes a Windows Installer package to install and configure the Code Pulse .NET Tracer application, which is a special program that connects to your .NET Framework application, allowing it to monitor program execution and communicate with Code Pulse. 
+
+First, locate the `CodePulse.DotNet.Tracer.Bundle.exe` file. After running the Code Pulse installer on Windows, you will find the `CodePulse.DotNet.Tracer.Bundle.exe` installation program in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. If you downloaded the macOS or Linux version of Code Pulse, you can find `CodePulse.DotNet.Tracer.Bundle.exe` in the "tracers\dotnet" folder of the Code Pulse package you downloaded. 
+
+Run `CodePulse.DotNet.Tracer.Bundle.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application. The Code Pulse .NET Tracer depends on version 4.5.2 of the .NET Framework. If your system does not support that .NET Framework version, the installer will run a .NET Framework setup program.
 
 ![code pulse .net tracer setup](resources/code-pulse-dotnet-tracer-installer.png) 
 

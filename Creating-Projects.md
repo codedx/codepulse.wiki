@@ -1,4 +1,4 @@
-#Creating Projects
+# Creating Projects
 
 To create a project, Code Pulse needs two things; a name, and an input file.
 

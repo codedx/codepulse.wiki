@@ -1,5 +1,5 @@
-### What is Code Pulse?
-Code Pulse is a real-time code coverage tool. It works by monitoring Java or .NET Framework applications while they run, keeps track of coverage data, and shows you what's being called and when. Code Pulse currently supports Java programs up to Java 9 and .NET Framework programs up to CLR version 4.
+## What is Code Pulse?
+Code Pulse is a real-time code coverage tool. It works by monitoring Java or .NET Framework applications while they run, keeps track of coverage data, and shows you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 & 4.
 
 ![code-pulse-in-action.png](resources/code-pulse-in-action.png)
 
