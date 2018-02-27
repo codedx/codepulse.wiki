@@ -17,7 +17,7 @@ You can specify a different port number using the "Agent Port Number" textbox. T
 
 Your Code Pulse installation comes with an `agent.jar` file, which is a special file that connects to your Java application, allowing it to monitor the execution of the target program and communicate with Code Pulse. Connecting it to your program is done on the command line. 
 
-First, locate `agent.jar`. On Windows, `agent.jar` is under the "C:\Program Files\Code Pulse\tracers\java" folder. On Linux, `agent.jar` is in the same root folder as the Code Pulse application. On macOS, `agent.jar` is packaged within the application bundle and is accessible by right-clicking the Code Pulse application entry, selecting Show Package Contents, and navigating to the Contents/Resources/app.nw folder.
+First, locate `agent.jar`. On Windows, `agent.jar` is under the "C:\Program Files\Code Pulse\tracers\java" folder. On macOS and Linux, `agent.jar` is in the tracers/java folder of the Code Pulse package you downloaded.
 
 Create the following string, replacing the `</path/to/agent.jar>` with the actual path in your file system to where you found `agent.jar` and replacing the `<port>` with the port number Code Pulse expects to use.
  
@@ -54,7 +54,7 @@ See [tracing projects](Tracing-Projects.md) for how to trace a project and inter
 
 Code Pulse supports .NET Framework tracing on Windows. Code Pulse includes a Windows Installer package to install and configure the Code Pulse .NET Tracer application, which is a special program that connects to your .NET Framework application, allowing it to monitor program execution and communicate with Code Pulse. 
 
-First, locate the `CodePulse.DotNet.Tracer.Bundle.exe` file. After running the Code Pulse installer on Windows, you will find the `CodePulse.DotNet.Tracer.Bundle.exe` installation program in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. If you downloaded the macOS or Linux version of Code Pulse, you can find `CodePulse.DotNet.Tracer.Bundle.exe` in the "tracers\dotnet" folder of the Code Pulse package you downloaded. 
+First, locate the `CodePulse.DotNet.Tracer.Bundle.exe` file. After running the Code Pulse installer on Windows, you will find the `CodePulse.DotNet.Tracer.Bundle.exe` installation program in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. If you downloaded the macOS or Linux version of Code Pulse, `CodePulse.DotNet.Tracer.Bundle.exe` in the "tracers\dotnet" folder of the Code Pulse package you downloaded.
 
 Run `CodePulse.DotNet.Tracer.Bundle.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application. The Code Pulse .NET Tracer depends on version 4.5.2 of the .NET Framework. If your system does not support that .NET Framework version, the installer will run a .NET Framework setup program.
 
