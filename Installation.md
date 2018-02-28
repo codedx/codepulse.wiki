@@ -11,7 +11,11 @@ Agree to the license terms and conditions by checking the box, and then click In
 
 ![code-pulse-windows-installer-complete.png](resources/code-pulse-windows-installer-complete.png)
 
-Run `C:\Program Files\Code Pulse\codepulse.exe` to start Code Pulse. It will take a couple of seconds to start up. Once it does, you're ready to [create a project](Creating-Projects.md). If a problem occurs during startup, the application log might provide additional insight into the problem. To see the application log, run Code Pulse with the `--log` flag (`C:\Program Files\Code Pulse\codepulse.exe --log`). This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
+Run `C:\Program Files\Code Pulse\codepulse.exe` to start Code Pulse. It will take a couple of seconds to start up. Once it does, you're ready to [create a project](Creating-Projects.md). 
+
+Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive. The service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
+
+If a problem occurs during startup, the application log might provide additional insight into the problem. To see the application log, run Code Pulse with the `--log` flag (`C:\Program Files\Code Pulse\codepulse.exe --log`). This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
 
 To uninstall Code Pulse, locate the "Code Pulse" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
 
@@ -22,7 +26,9 @@ On macOS, Code Pulse is distributed as a `.zip` file. Download the `.zip`, extra
 
 When your run Code Pulse, you may get an error indicating that "Code Pulse can’t be opened because it is from an unidentified developer." If this happens, right-click the `Code Pulse` app and hold the `control` key on your keyboard while clicking open to add an exception. 
 
-Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive. The service depends on a version of .NET Core 2 that is bundled with the Code Pulse application, so you do not have to install .NET Core separately. You only have to make sure that your Mac is running a supported macOS version (refer to [Prerequisites for .NET Core on macOS](https://docs.microsoft.com/en-us/dotnet/core/macos-prerequisites?tabs=netcore2x) for details).
+Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive.  The service depends on a version of .NET Core 2 that is bundled with the Code Pulse application, so you do not have to install .NET Core separately. You only have to make sure that your Mac is running a supported macOS version (refer to [Prerequisites for .NET Core on macOS](https://docs.microsoft.com/en-us/dotnet/core/macos-prerequisites?tabs=netcore2x) for details).
+
+> **Note:** The .NET Symbol Service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
 
 If a problem occurs during startup, the application log might provide additional insight into the problem. To run the application from the command line, you'll need to navigate to the application folder via the command line. So, if you copied Code Pulse to the `Applications` folder, from Terminal do the following:
 
@@ -36,6 +42,8 @@ On Linux, Code Pulse is distributed as a `.zip` file. Download the `.zip` and ex
 Run `codepulse` from the shell - you might need to add the executable flag first (`chmod +x codepulse`). Additionally, `jre/bin/java` and `dotnet-symbol-service/SymbolService` must have the executable flag. Code Pulse will make an attempt to add missing executable flags for `java` and `SymbolService`. If Code Pulse does not have write access to the files, you must add the executable flag with the `chmod` command (`chmod +x jre/bin/java` and `chmod +x dotnet-symbol-service/SymbolService`).
 
 Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive. The service depends on a version of .NET Core 2 that is bundled with the Code Pulse application, so you do not have to install .NET Core separately. You only have to make sure that you are running a supported Linux version (refer to [Prerequisites for .NET Core on Linux](https://docs.microsoft.com/en-us/dotnet/core/linux-prerequisites?tabs=netcore2x) for details).
+
+> **Note:** The .NET Symbol Service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
 
 Once Code Pulse is running, you're ready to [create a project](Creating-Projects.md). 
 
