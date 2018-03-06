@@ -1,21 +1,35 @@
 # Code Pulse Application Installation
 
-Code Pulse is distributed as either a Windows Installer file or a `.zip` file for downloading.
+Code Pulse supports 64-bit versions of Windows, Linux, and macOS. The Code Pulse software is distributed as a `.zip` file. The Windows `.zip` file contains a Windows Installer component that installs Code Pulse for you.
 
 ## Windows Installation
-On Windows, Code Pulse is distributed as a Windows Installer file. Download and run `CodePulse.Windows.exe` to start the installation.
+On Windows, Code Pulse is distributed as a `.zip` file. Download the `.zip`, extract it to a folder of your choosing, and run the `CodePulse.Win64.msi` Windows Installer program to start the installation.
 
 ![code-pulse-windows-installer.png](resources/code-pulse-windows-installer.png)
 
-Agree to the license terms and conditions by checking the box, and then click Install. The installer may prompt to run with elevated permissions. If you are running a 64-bit version of Windows, the installation program will copy the 64-bit version of Code Pulse to your Program Files folder. Otherwise, the installer will copy the 32-bit version of Code Pulse to your Program Files folder. When the installation completes, you will see the "Installation Successfully Completed" message shown below. 
+Click `Next` and check the box to agree to the license terms and conditions. 
+
+![code-pulse-windows-installer-license.png](resources/code-pulse-windows-installer-license.png)
+
+Click `Next` to open the Destination Folder window. By default, Code Pulse will install to the `C:\Program Files\Code Pulse` folder. Click `Change...` to select an alternate folder.
+
+![code-pulse-windows-installer-destination.png](resources/code-pulse-windows-installer-destination.png)
+
+Click `Next` and `Install` to start the installation. 
+
+![code-pulse-windows-installer-install.png](resources/code-pulse-windows-installer-install.png) 
+
+The installer may prompt to run with elevated permissions. When the installation completes, you will see the "Thank you for installing Code Pulse" message shown below.
 
 ![code-pulse-windows-installer-complete.png](resources/code-pulse-windows-installer-complete.png)
 
-Run `C:\Program Files\Code Pulse\codepulse.exe` to start Code Pulse. It will take a couple of seconds to start up. Once it does, you're ready to [create a project](Creating-Projects.md). 
+You can launch Code Pulse by finding the Code Pulse icon in the Windows Start menu. Code Pulse may take a couple of seconds to start up. Once it does, you're ready to [create a project](Creating-Projects.md). 
 
-Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive. The service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
+Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive. The service depends on a version of .NET Core 2 that is bundled with the Code Pulse application, so you do not have to install .NET Core separately.
 
-If a problem occurs during startup, the application log might provide additional insight into the problem. To see the application log, run Code Pulse with the `--log` flag (`C:\Program Files\Code Pulse\codepulse.exe --log`). This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
+> **Note:** The .NET Symbol Service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
+
+If a problem occurs during startup, the application log might provide additional insight into the problem. To see the application log, run Code Pulse with the `--log` flag (e.g., `C:\Program Files\Code Pulse\codepulse.exe --log`). This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
 
 To uninstall Code Pulse, locate the "Code Pulse" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
 
@@ -44,6 +58,8 @@ Run `codepulse` from the shell - you might need to add the executable flag first
 Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive. The service depends on a version of .NET Core 2 that is bundled with the Code Pulse application, so you do not have to install .NET Core separately. You only have to make sure that you are running a supported Linux version (refer to [Prerequisites for .NET Core on Linux](https://docs.microsoft.com/en-us/dotnet/core/linux-prerequisites?tabs=netcore2x) for details).
 
 > **Note:** The .NET Symbol Service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
+
+If a problem occurs during startup, the application log might provide additional insight into the problem. To see the application log, run Code Pulse with the `--log` flag (e.g., `./codepulse.exe --log`). This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
 
 Once Code Pulse is running, you're ready to [create a project](Creating-Projects.md). 
 

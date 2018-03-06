@@ -54,9 +54,9 @@ See [tracing projects](Tracing-Projects.md) for how to trace a project and inter
 
 Code Pulse supports .NET Framework tracing on Windows. Code Pulse includes a Windows Installer package to install and configure the Code Pulse .NET Tracer application, which is a special program that connects to your .NET Framework application, allowing it to monitor program execution and communicate with Code Pulse. 
 
-First, locate the `CodePulse.DotNet.Tracer.Bundle.exe` file. After running the Code Pulse installer on Windows, you will find the `CodePulse.DotNet.Tracer.Bundle.exe` installation program in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. If you downloaded the macOS or Linux version of Code Pulse, `CodePulse.DotNet.Tracer.Bundle.exe` in the "tracers\dotnet" folder of the Code Pulse package you downloaded.
+First, locate the `CodePulse.DotNet.Tracer.Installer.exe` file. After running the Code Pulse installer on Windows, you will find the `CodePulse.DotNet.Tracer.Installer.exe` installation program in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. If you downloaded the macOS or Linux version of Code Pulse, `CodePulse.DotNet.Tracer.Installer.exe` in the "tracers\dotnet" folder of the Code Pulse package you downloaded.
 
-Run `CodePulse.DotNet.Tracer.Bundle.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application. The Code Pulse .NET Tracer depends on version 4.5.2 of the .NET Framework. If your system does not support that .NET Framework version, the installer will run a .NET Framework setup program.
+Run `CodePulse.DotNet.Tracer.Installer.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application. The Code Pulse .NET Tracer depends on version 4.5.2 of the .NET Framework. If your system does not support that .NET Framework version, the installer will run a .NET Framework setup program.
 
 ![code pulse .net tracer setup](resources/code-pulse-dotnet-tracer-installer.png) 
 
@@ -76,7 +76,7 @@ The `-IIS` switch enables the IIS Web App Profiling mode, which requires values 
 
 To make a new trace connection for an IIS-based .NET Framework program, run an elevated Command Prompt and enter the following command by replacing `<port>` with the port number Code Pulse expects to use (e.g., 8765), `<targetdir>` with the path to the web application binaries (e.g., C:\inetpub\wwwroot\mywebapp\bin), and `<domain\username>` with the application pool identity of the web application (e.g., IIS AppPool\DefaultAppPool):  
 
-	CodePulse.DotNet.Tracer.exe -IIS "-TargetDir:<targetdir>" "-IISAppPoolIdentity:<domain\username>" -CodePulsePort:<port>
+	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" -IIS "-TargetDir:<targetdir>" "-IISAppPoolIdentity:<domain\username>" -CodePulsePort:<port>
 
 > **Advanced Users:** You could also specify the `-CodePulseHost:<host>` command line argument, replacing `<host>` with the IP address of a machine running Code Pulse on the port specified by the `-CodePulsePort` parameter. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you would specify the `-CodePulseHost:192.168.55.55` and `-CodePulsePort:8765` command line arguments.
 
@@ -102,7 +102,7 @@ When the `-IIS` switch is not specified, the Code Pulse .NET Tracer application 
 
 To make a new trace connection for an executable .NET Framework program, enter the following command by replacing `<port>` with the port number Code Pulse expects to use (e.g., 8765), `<targetpath>` with the path to the .NET Framework executable (e.g., c:\apps\myapp.exe), and `<milliseconds>` with a value greater than 0 (e.g., 1000).
 
-	CodePulse.DotNet.Tracer.exe "-Target:<targetpath>" -SendVisitPointsTimerInterval:<milliseconds> -CodePulsePort:<port>
+	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" "-Target:<targetpath>" -SendVisitPointsTimerInterval:<milliseconds> -CodePulsePort:<port>
 
 > **Advanced Users:** You could also specify the `-CodePulseHost:<host>` command line argument, replacing `<host>` with the IP address of a machine running Code Pulse on the port specified by the `-CodePulsePort` parameter. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you would specify the `-CodePulseHost:192.168.55.55` and `-CodePulsePort:8765` command line arguments.
 
