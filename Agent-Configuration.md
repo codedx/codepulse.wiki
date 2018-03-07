@@ -111,3 +111,11 @@ The value of `-SendVisitPointsTimerInterval` determines the number of millisecon
 See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
 
 If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored alongside `CodePulse.DotNet.Tracer.exe`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+
+#### IIS Express App Profiling
+
+Use App Profiling mode to use Code Pulse with an application hosted by IIS Express. Specify the path to iisexpress.exe for the `-Target` parameter and use the `-TargetArgs` parameter to specify the iisexpress.exe command line arguments. The `-TargetDir` parameter must point to the folder containing the web application binary and pdb files.
+
+Below is an example of using the `CodePulse.DotNet.Tracer.exe` with a web application in the C:\users\user\code\apps\webapp folder.
+
+	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" "-Target:C:\Program Files\IIS Express\iisexpress.exe" "-TargetArgs:/path:C:\users\user\code\apps\webapp /port:6789" -TargetDir:C:\users\user\code\apps\webapp\bin -SendVisitPointsTimerInterval:500
