@@ -42,7 +42,7 @@ At the top of the trace controls sidebar you will find the *Treemap Legend* area
 #### Treemap Legend
 As methods are called or JSP files visited, the treemap will flash highlight the corresponding node to indicate the real-time activity. In addition, these methods and/or JSP files that have been visited are then flagged as covered and get the *All Activity* color from the *Treemap Legend*. This color can be changed by clicking on the color swatch to the left of the *All Activity* text (see the "Colors" subsection for details on how to do so).
 
-By default all the activity from the start of the strace is highlighted in the treemap for the currently selected code groupings. However, as needed you can elect to highlight trace activity from a number of different timing options by clicking on the activity ticker icon to the right of the *All Activity* legend entry.
+By default all the activity from the start of the trace is highlighted in the treemap for the currently selected code groupings. However, as needed you can elect to highlight trace activity from a number of different timing options by clicking on the activity ticker icon to the right of the *All Activity* legend entry.
 
 ![treemap-legend-timed-activity.png](resources/treemap-legend-timed-activity.png)
 
