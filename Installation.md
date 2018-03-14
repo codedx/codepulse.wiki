@@ -15,7 +15,11 @@ Click `Next` to open the Destination Folder window. By default, Code Pulse will 
 
 ![code-pulse-windows-installer-destination.png](resources/code-pulse-windows-installer-destination.png)
 
-Click `Next` and `Install` to start the installation. 
+> Note: The installation will abort if a previous version of Code Pulse is found in the destination folder you specify. Installing Code Pulse over a prior version may cause run-time errors, so the installer aborts if it detects an `app`, `backend`, `jre`, or `locales` folder in the destination folder.
+
+> ![code-pulse-windows-installer-destination.png](resources/code-pulse-windows-installer-oldversion.png)
+
+After specifying the destination folder, click `Next` and `Install` to start the installation. 
 
 ![code-pulse-windows-installer-install.png](resources/code-pulse-windows-installer-install.png) 
 
