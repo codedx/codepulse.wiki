@@ -88,7 +88,7 @@ The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, sele
 
 ![code-pulse-iis-trace.png](resources/code-pulse-iis-trace.png) 
 
-The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under Secure Decisions\Code Pulse\log-files. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
 See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
 
@@ -112,7 +112,7 @@ The value of `-SendVisitPointsTimerInterval` determines the number of millisecon
 
 See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
 
-If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under Secure Decisions\Code Pulse\log-files. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
 #### IIS Express App Profiling
 
