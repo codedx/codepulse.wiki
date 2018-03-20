@@ -84,15 +84,17 @@ Assuming an IIS .NET Framework web application named ContosoU located at C:\inet
 
 	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" -IIS -TargetDir:C:\inetpub\wwwroot\contosou\bin "-IISAppPoolIdentity:IIS AppPool\DefaultAppPool"
 
-The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, select a project, wait for the connection, and start a trace" message. Once the trace is started, the World Wide Web Publishing Service will restart to bring the trace online.
+The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, select a project, wait for the connection, and start a trace" message. Return to Code Pulse and accept the connection to start the trace. The World Wide Web Publishing Service will then restart to bring the trace online.
 
 ![code-pulse-iis-trace.png](resources/code-pulse-iis-trace.png) 
 
-The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored alongside `CodePulse.DotNet.Tracer.exe`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under Secure Decisions\Code Pulse\log-files. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
 See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
 
-Stopping the World Wide Web Publishing Service will cause the trace to end. Alternatively, you can click the "Stop Tracing" button to tell your application to disconnect from Code Pulse but continue to run normally.
+Press Enter to end the web application and the trace session. This is the recommended approach for ending a trace because it will also cause Code Pulse to send any code coverage data it recorded separate from a web request, such as calls to ASP.NET startup methods (e.g., Application_Start).
+
+If the World Wide Web Publishing Service stops, the trace will also end. Alternatively, you can click the "Stop Tracing" button to tell your application to disconnect from Code Pulse but continue to run.
 
 ![trace stop](resources/trace-stop-button.png)
 
@@ -110,7 +112,7 @@ The value of `-SendVisitPointsTimerInterval` determines the number of millisecon
 
 See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
 
-If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored alongside `CodePulse.DotNet.Tracer.exe`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under Secure Decisions\Code Pulse\log-files. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
 #### IIS Express App Profiling
 

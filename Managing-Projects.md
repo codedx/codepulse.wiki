@@ -14,13 +14,9 @@ Each item in the project list has the following parts:
  - **Export Link** - Lets you export your project so that you can [share](Sharing-Projects.md) it with others.
  - **Delete Link** - Lets you delete the project.
 
-When you delete a project, there is a short window of time (roughly 15 seconds) during which you can still "undo" the deletion. If you click the delete link, a notification will appear at the top of the window to tell you that the project has been deleted. The notification also includes an undo button, and a countdown indicator. If you change your mind about deleting the project, or if you just clicked the delete link accidentally, you have until the countdown reaches zero to click the undo button. 
+When you click the delete link, Code Pulse will display a confirmation dialog. Click OK to delete the project. Deleted projects cannot be recovered.
 
-![Deleted Notification](resources/notification-project-deleted.png)
-
-If you click undo, the project is restored; if you don't, the project is gone for good.
-
-![Undeleted Notification](resources/notification-project-undeleted.png)
+![Project List](resources/notification-project-delete.png)
 
 When accessing the project list from a project details screen, you'll see two extra buttons at the bottom of the list area; one for [creating](Creating-Projects.md) projects, and one for [importing](Sharing-Projects.md) projects. These buttons will bring you to their respective forms on the main screen.
 
