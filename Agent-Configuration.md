@@ -54,9 +54,13 @@ See [tracing projects](Tracing-Projects.md) for how to trace a project and inter
 
 Code Pulse supports .NET Framework tracing on Windows. Code Pulse includes a Windows Installer package to install and configure the Code Pulse .NET Tracer application, which is a special program that connects to your .NET Framework application, allowing it to monitor program execution and communicate with Code Pulse. 
 
-First, locate the `CodePulse.DotNet.Tracer.Installer.exe` file. After running the Code Pulse installer on Windows, you will find the `CodePulse.DotNet.Tracer.Installer.exe` installation program in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. If you downloaded the macOS or Linux version of Code Pulse, `CodePulse.DotNet.Tracer.Installer.exe` in the "tracers\dotnet" folder of the Code Pulse package you downloaded.
+First, locate the `CodePulse.DotNet.Tracer.Installer.html` file. After running the Code Pulse installer on Windows, you will find the `CodePulse.DotNet.Tracer.Installer.html` file in the "C:\Program Files\Code Pulse\tracers\dotnet" folder. If you downloaded the macOS or Linux version of Code Pulse, `CodePulse.DotNet.Tracer.Installer.html` is in the "tracers\dotnet" folder of the Code Pulse package you downloaded.
 
-Run `CodePulse.DotNet.Tracer.Installer.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application. The Code Pulse .NET Tracer depends on version 4.5.2 of the .NET Framework. If your system does not support that .NET Framework version, the installer will run a .NET Framework setup program.
+Open `CodePulse.DotNet.Tracer.Install.html` and click the Download button to download the installation program.
+
+![code pulse .net tracer download](resources/code-pulse-dotnet-tracer-download.png)
+
+Unzip the file you downloaded and run `CodePulse.DotNet.Tracer.Installer.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application. The Code Pulse .NET Tracer depends on version 4.5.2 of the .NET Framework. If your system does not support that .NET Framework version, the installer will run a .NET Framework setup program.
 
 ![code pulse .net tracer setup](resources/code-pulse-dotnet-tracer-installer.png) 
 
