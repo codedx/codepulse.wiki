@@ -125,3 +125,11 @@ Use App Profiling mode to use Code Pulse with an application hosted by IIS Expre
 Below is an example of using the `CodePulse.DotNet.Tracer.exe` with a web application in the C:\users\user\code\apps\webapp folder.
 
 	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" "-Target:C:\Program Files\IIS Express\iisexpress.exe" "-TargetArgs:/path:C:\users\user\code\apps\webapp /port:6789" -TargetDir:C:\users\user\code\apps\webapp\bin -SendVisitPointsTimerInterval:500
+
+### Filtering
+
+Filters control the scope of the Code Pulse .NET Tracer. A filter string can either include or exclude parts of a .NET Framework application. 
+
+Inclusion filters begin with + and exclusion filters start with -. The assembly portion follows and consists of an assembly name in brackets. The type filter comes last. Both the assembly name and type filter can include an asterisk as a wildcard character. Wrap two or more filter strings with double quotes and separate them with spaces. 
+
+As an example, here's the filter parameter value to include types in the ContosoUniversity.Controllers and ContosoUniversity.DAL namespaces of an assembly named ContosoUniversity: -Filter:"+[ContosoUniversity]ContosoUniversity.Controllers* +[ContosoUniversity]ContosoUniversity.DAL*"

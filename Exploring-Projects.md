@@ -34,6 +34,9 @@ Each item in the application inventory has the following sections, listed from l
    > **Note:** In some cases, Code Pulse needs to make the distinction between "classes in package 'com.foo.bar'" and "classes in package 'com.foo.bar' and any of its sub-packages". If there is the need to express the former ("classes in package 'com.foo.bar' but *not* its sub-packages), Code Pulse will generate a "\<self\>" node to represent it, as a child of the package it represents.
  
  - **trace selection check box** This check box is used to determine which classes will be instrumented when tracing is in progress. Anything not checked here will not be considered for tracing. This is useful in case you picked a large `.war` file to create your project, but it includes a lot of third-party dependencies that you don't actually want to trace. By default, Code Pulse will pick classes from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "Jars" group.
+
+	> **Note:** The trace selection check box applies only to Java projects. For .NET projects, use the filter feature of the Code Pulse .NET Tracer. For more details, refer to [Agent Configuration](Agent-Configuration.md).
+	
  - **method count** Shows the total number of methods found within the package/group and any of its children.
  - **percent coverage** A bar chart that shows the percentage of methods that have been encountered by the trace (affected by selections in the [trace controls](#the-trace-controls)) While the trace is running, these bars will generally grow, as methods in the program are encountered.
 
