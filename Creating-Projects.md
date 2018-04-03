@@ -14,6 +14,6 @@ To pick a file, you can use the "Browse" button to open up a file picker dialog,
 
 ![New Project form, filled](resources/create-project-form-filled.png)
 
-Once you have filled in the form, click the "OK" button to submit it (or the "Cancel" button to clear the form). Code Pulse will start crunching the data, and send you to the [Project Details Page](Exploring-Projects.md) while it works.
+Once you have filled in the form, click the "OK" button to submit it (or the "Cancel" button to clear the form). Code Pulse will start crunching the data, and send you to the [Project Details Page](Exploring-Projects) while it works.
 
-Once the data is ready, the page will update to display it to you. At this point, you could choose to [share your new project](Sharing-Projects.md).
+Once the data is ready, the page will update to display it to you. At this point, you could choose to [share your new project](Sharing-Projects).

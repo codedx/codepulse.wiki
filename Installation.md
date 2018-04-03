@@ -27,7 +27,7 @@ The installer may prompt to run with elevated permissions. When the installation
 
 ![code-pulse-windows-installer-complete.png](resources/code-pulse-windows-installer-complete.png)
 
-You can launch Code Pulse by finding the Code Pulse icon in the Windows Start menu. Code Pulse may take a couple of seconds to start up. Once it does, you're ready to [create a project](Creating-Projects.md). 
+You can launch Code Pulse by finding the Code Pulse icon in the Windows Start menu. Code Pulse may take a couple of seconds to start up. Once it does, you're ready to [create a project](Creating-Projects). 
 
 Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .NET Framework application archive. The service depends on a version of .NET Core 2 that is bundled with the Code Pulse application, so you do not have to install .NET Core separately.
 
@@ -50,7 +50,7 @@ If a problem occurs during startup, the application log might provide additional
 
 `/Applications/Code\ Pulse.app/Contents/MacOS/nwjs --log`
 
-Once Code Pulse is running, you're ready to [create a project](Creating-Projects.md).
+Once Code Pulse is running, you're ready to [create a project](Creating-Projects).
 
 ## Linux Installation
 On Linux, Code Pulse is distributed as a `.zip` file. Download the `.zip` and extract it to a folder of your choosing. You'll need to make sure that you can run NW.js applications before running codepulse.
@@ -63,8 +63,8 @@ Code Pulse runs an embedded .NET Symbol Service that it uses when you upload a .
 
 If a problem occurs during startup, the application log might provide additional insight into the problem. To see the application log, run Code Pulse with the `--log` flag (e.g., `./codepulse.exe --log`). This should start up an extra window in addition to the standard Code Pulse one displaying the running application log.
 
-Once Code Pulse is running, you're ready to [create a project](Creating-Projects.md). 
+Once Code Pulse is running, you're ready to [create a project](Creating-Projects). 
 
 # Code Pulse Tracer Installation
 
-Refer to the [Agent Configuration](Agent-Configuration.md) page for details on how to setup the tracer for your application.
+Refer to the [Agent Configuration](Agent-Configuration) page for details on how to setup the tracer for your application.

@@ -2,10 +2,10 @@
 
 In this section you'll find a description of how to trace a project and interact with Code Pulse during a trace.
 
-> **Note:** This page assumes you know how to run your application in "tracing" mode. To learn how to do this, check out the [Agent Configuration](Agent-Configuration.md) section. It also mentions the treemap and application inventory, which are introduced on the [Exploring Projects](Exploring-Projects.md) section.
+> **Note:** This page assumes you know how to run your application in "tracing" mode. To learn how to do this, check out the [Agent Configuration](Agent-Configuration) section. It also mentions the treemap and application inventory, which are introduced on the [Exploring Projects](Exploring-Projects) section.
 
 ### Initializing a Trace
-The first step in initializing a new trace is to configure Code Pulse to monitor your target application using the Code Pulse agent. Instructions on how to do so are provided in the [Agent Configuration](Agent-Configuration.md) section.
+The first step in initializing a new trace is to configure Code Pulse to monitor your target application using the Code Pulse agent. Instructions on how to do so are provided in the [Agent Configuration](Agent-Configuration) section.
 
 With both Code Pulse and the target application configured, you should be ready to startup the target application. If the agent connects successfully to your running Code Pulse instance, you'll see the following notification popup on your screen:
 

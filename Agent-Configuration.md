@@ -2,7 +2,7 @@
 
 "Tracing" (in Code Pulse's case) is the process of observing which methods are called in a Java or .NET Framework application while that application is running. Starting the tracing process requires two primary steps:
 
- 1. *Create a project in Code Pulse* - this lets Code Pulse figure out what it needs to know about the program it's about to observe, as well as how to represent it to you. See [Creating Projects](Creating-Projects.md).
+ 1. *Create a project in Code Pulse* - this lets Code Pulse figure out what it needs to know about the program it's about to observe, as well as how to represent it to you. See [Creating Projects](Creating-Projects).
  2. *Connect the application to Code Pulse* - the application you want to observe needs to know how to tell Code Pulse about what it's doing. This page explains how to set that up.
 
 Once you decide you want to trace an application, navigate to the project you created in Code Pulse. The next step is to get your application to talk to it using the Code Pulse port that's displayed in the Settings window that opens when you click the gear button in the upper right corner.  
@@ -48,7 +48,7 @@ Closing the application will cause the trace to end. Alternatively, you can clic
 
 ![trace stop](resources/trace-stop-button.png)
 
-See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
+See [tracing projects](Tracing-Projects) for how to trace a project and interact with Code Pulse during a trace.
 
 ## .NET Framework Agent Configuration
 
@@ -94,7 +94,7 @@ The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, sele
 
 The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
-See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
+See [tracing projects](Tracing-Projects) for how to trace a project and interact with Code Pulse during a trace.
 
 Press Enter to end the web application and the trace session. This is the recommended approach for ending a trace because it will also cause Code Pulse to send any code coverage data it recorded separate from a web request, such as calls to ASP.NET startup methods (e.g., Application_Start).
 
@@ -114,7 +114,7 @@ To make a new trace connection for an executable .NET Framework program, enter t
 
 The value of `-SendVisitPointsTimerInterval` determines the number of milliseconds the Code Pulse .NET Tracer must wait before sending code coverage data to Code Pulse. 
 
-See [tracing projects](Tracing-Projects.md) for how to trace a project and interact with Code Pulse during a trace.
+See [tracing projects](Tracing-Projects) for how to trace a project and interact with Code Pulse during a trace.
 
 If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 

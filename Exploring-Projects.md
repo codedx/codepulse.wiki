@@ -12,11 +12,11 @@ At the top of the screen, the header contains a bunch of info.
 
 ![project-header](resources/project-header.png)
 
-The "Projects" button slides the project list into view. You can use it to [manage projects](Managing-Projects.md).
+The "Projects" button slides the project list into view. You can use it to [manage projects](Managing-Projects).
 
 To the right of the "Projects" button, the current project's name is displayed. If the project happens to have the same name as another project, you'll see a warning suggesting that you change the name. You can change a project's name by clicking on its name display in this header area, type a new name in the text field that appears, then press Enter.
 
-The "Export" link can be used to export a copy of your project for sharing, just like the export links in the [project list](Managing-Projects.md).
+The "Export" link can be used to export a copy of your project for sharing, just like the export links in the [project list](Managing-Projects).
 
 ### The Application Inventory
 
@@ -35,7 +35,7 @@ Each item in the application inventory has the following sections, listed from l
  
  - **trace selection check box** This check box is used to determine which classes will be instrumented when tracing is in progress. Anything not checked here will not be considered for tracing. This is useful in case you picked a large `.war` file to create your project, but it includes a lot of third-party dependencies that you don't actually want to trace. By default, Code Pulse will pick classes from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "Jars" group.
 
-	> **Note:** The trace selection check box applies only to Java projects. For .NET projects, use the filter feature of the Code Pulse .NET Tracer. For more details, refer to [Agent Configuration](Agent-Configuration.md).
+	> **Note:** The trace selection check box applies only to Java projects. For .NET projects, use the filter feature of the Code Pulse .NET Tracer. For more details, refer to [Agent Configuration](Agent-Configuration).
 	
  - **method count** Shows the total number of methods found within the package/group and any of its children.
  - **percent coverage** A bar chart that shows the percentage of methods that have been encountered by the trace (affected by selections in the [trace controls](#the-trace-controls)) While the trace is running, these bars will generally grow, as methods in the program are encountered.
@@ -61,11 +61,11 @@ Once you've selected something for the treemap to display, hovering the mouse ov
 The area of each method displayed in the treemap is proportional to the number of instructions ([Java instructions](http://en.wikipedia.org/wiki/Java_bytecode_instruction_listings) or [.NET Framework instructions](https://en.wikipedia.org/wiki/List_of_CIL_instructions)) in the method. Classes are sized to fit their children, and packages (and groups) are sized to fit their own children plus a small area to show their name.
 The name area is not always wide enough to fit the entire name. For example, a package named `com.example.foo.bar.example` may be displayed as "example" because the area wasn't wide enough to fit the entire text. You can always see the full text in the tool tip by mousing over the package's title area.
 
-Once you've started tracing, the treemap will start reacting to the new information that Code Pulse finds. To learn more about what happens, check out the [Tracing Projects](Tracing-Projects.md) page.
+Once you've started tracing, the treemap will start reacting to the new information that Code Pulse finds. To learn more about what happens, check out the [Tracing Projects](Tracing-Projects) page.
 
 ### The Trace Controls
 
-The trace controls are found on the right-hand side of the project details screen. They provide a means of controlling what is highlighted on the treemap during a trace as well organizing trace activity into *Recordings*. To learn how to use the trace controls, read up on [Tracing Projects](Tracing-Projects.md).
+The trace controls are found on the right-hand side of the project details screen. They provide a means of controlling what is highlighted on the treemap during a trace as well organizing trace activity into *Recordings*. To learn how to use the trace controls, read up on [Tracing Projects](Tracing-Projects).
 
 ![trace controls](resources/trace-controls.png)
 
