@@ -90,7 +90,7 @@ Assuming an IIS .NET Framework web application named ContosoU located at C:\inet
 
 The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, select a project, wait for the connection, and start a trace" message. Return to Code Pulse and accept the connection to start the trace. The World Wide Web Publishing Service will then restart to bring the trace online.
 
-![code-pulse-iis-trace.png](resources/code-pulse-iis-trace.png) 
+![code-pulse-iis-trace.png](resources/code-pulse-iis-trace.PNG) 
 
 The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
