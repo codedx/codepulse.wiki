@@ -5,7 +5,7 @@ Code Pulse is a real-time code coverage tool. It works by monitoring Java or .NE
 
 ### Quick Start
 
- 1. [Install Code Pulse](Installation)
+ 1. [Install Code Pulse](Installation#code-pulse-application-installation)
  2. Run Code Pulse
  3. [Create a project in Code Pulse](Creating-Projects)
  4. [Connect your application to the project you created](Agent-Configuration)
