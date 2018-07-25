@@ -74,6 +74,8 @@ The Code Pulse .NET Tracer supports two modes: App Profiling and IIS Web App Pro
 
 > **Note:** For a detailed usage statement, run `CodePulse.DotNet.Tracer.exe` with the `-?` command line argument.
 
+The .NET Framework agent's communication with Code Pulse adds some overhead, so expect some slow down, especially when parts of the application run for the first time. You can use [filters](#filtering) to reduce the amount of overhead by limiting the scope of the tracing to a specific portion of your application.
+
 ### IIS Web App Profiling
 
 The `-IIS` switch enables the IIS Web App Profiling mode, which requires values for the `-TargetDir` and `-IISAppPoolIdentity` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765.
