@@ -30,7 +30,7 @@
 	    - [.NET Framework IIS Web Applications](#net-framework-iis-web-applications)
 		- [.NET Framework Non-Web Applications](#net-framework-non-web-applications)
 		- [.NET Framework IIS Express Applications](#net-framework-iis-express-applications)		
-		- [.NET Tracing Filter](#net-tracing-filter)
+		- [.NET Framework Tracing Filter](#net-framework-tracing-filter)
 - [Viewing a Trace](#viewing-a-trace)
 	- [During Tracing](#during-tracing)
 	- [The Treemap Legend](#the-treemap-legend)
@@ -247,7 +247,7 @@ Each item in the application inventory has the following sections, listed from l
 
  - **Trace Selection Check Box**: This check box is used to determine which classes will be instrumented when Java tracing is in progress. Anything not checked here will not be considered for tracing. This is useful if you create your project by uploading a large Java application with aspects such as third-party dependencies that you don't want to trace. By default, Code Pulse will pick classes from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "JARs" group.
 
-	> **Note:** This applies only to Java projects. For .NET projects, use the [filter](#net-tracing-filter) feature of the Code Pulse .NET Tracer.
+	> **Note:** This applies only to Java projects. For .NET projects, use the [filter](#net-framework-tracing-filter) feature of the Code Pulse .NET Tracer.
 
  - **Method Count**: Shows the total number of methods found within the package/group and any of its children.
  - **% Coverage**: A bar chart that shows the percentage of methods that have been encountered by the trace (affected by any trace filters). While the trace is running, these bars will generally grow, as methods in the program are encountered.
@@ -362,7 +362,7 @@ If you are not running Tomcat as a service on Windows, you can modify (or create
 
 The recommended way to configure Tomcat if it is installed as a Windows Service is to use the Tomcat Service Manager, which can be found in the Start menu at Apache Tomcat › Configure Tomcat. Go to the Java tab, and in Java Options, add the `-javaagent` parameter on its own line.
 
-![Apache Tomcat Config](resources_/apache-tomcat-configuration.png)
+![Apache Tomcat Config](resources_/apache-tomcat-config.png)
 
 With Code Pulse running, restart Apache Tomcat after updating its configuration and accept the trace connection in Code Pulse to allow Apache Tomcat to initialize.
 
@@ -439,7 +439,7 @@ Press Enter to end the web application and the trace session. This is the recomm
 
 If the World Wide Web Publishing Service stops, the trace will also end. 
 
-#### .NET Framework Non-Web Applications
+### .NET Framework Non-Web Applications
 
 When the `-IIS` switch is not specified, the Code Pulse .NET Tracer application runs in App Profiling mode. This requires values for the `-Target` and `-SendVisitPointsTimerInterval` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765.
 
@@ -453,7 +453,7 @@ The value of `-SendVisitPointsTimerInterval` determines the number of millisecon
 
 If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
-#### .NET Framework IIS Express Applications
+### .NET Framework IIS Express Applications
 
 Use App Profiling mode to use Code Pulse with an application hosted by IIS Express. Specify the path to iisexpress.exe for the `-Target` parameter and use the `-TargetArgs` parameter to specify the iisexpress.exe command line arguments. The `-TargetDir` parameter must point to the folder containing the web application binary and pdb files.
 
@@ -461,7 +461,7 @@ Below is an example of using the `CodePulse.DotNet.Tracer.exe` with a web applic
 
 	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" "-Target:C:\Program Files\IIS Express\iisexpress.exe" "-TargetArgs:/path:C:\users\user\code\apps\webapp /port:6789" -TargetDir:C:\users\user\code\apps\webapp\bin -SendVisitPointsTimerInterval:500
 
-#### .NET Tracing Filter
+### .NET Framework Tracing Filter
 
 Filters control the scope of the Code Pulse .NET Tracer and can reduce the amount of tracing overhead. A filter string added to the `CodePulse.DotNet.Tracer.exe` command line can either include or exclude parts of a .NET Framework application.
 
