@@ -1,4 +1,3 @@
-# User Guide
 - [Introduction](User-Guide#introduction)
 	- [Starting Your First Trace](User-Guide#starting-your-first-trace)
 - [Installation](User-Guide#installation)
