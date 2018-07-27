@@ -1,4 +1,4 @@
-- [Introduction](User-Guide#introduction)
+- [Introduction](#introduction)
 	- [Starting Your First Trace](User-Guide#starting-your-first-trace)
 - [Installation](User-Guide#installation)
   	- [Upgrading from Code Pulse 2.0](User-Guide#upgrading-from-code-pulse-20)
