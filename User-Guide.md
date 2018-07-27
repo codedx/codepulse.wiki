@@ -1,52 +1,52 @@
 - [Introduction](#introduction)
-	- [Starting Your First Trace](User-Guide#starting-your-first-trace)
-- [Installation](User-Guide#installation)
-  	- [Upgrading from Code Pulse 2.0](User-Guide#upgrading-from-code-pulse-20)
-	- [Installing the Code Pulse Application](User-Guide#installing-the-code-pulse-application)
-		- [Windows Instructions](User-Guide#windows-instructions)
-		- [macOS Instructions](User-Guide#macos-instructions)
-		- [Linux Instructions](User-Guide#linux-instructions)
-	- [Installing the Code Pulse Trace Agents](User-Guide#installing-the-code-pulse-trace-agents)
-		- [Java Trace Agent Instructions](User-Guide#java-trace-agent-instructions)
-		- [.NET Framework Trace Agent Instructions](User-Guide#net-framework-trace-agent-instructions)
-- [Creating a Project](User-Guide#creating-a-project)
-	- [Packaging Your Java Application](User-Guide#packaging-your-java-application)
-	- [Packaging Your .NET Framework Application](User-Guide#packaging-your-net-framework-application)
-	- [Uploading Your Input File](User-Guide#uploading-your-input-file)
-	- [Exploring Your New Project](User-Guide#exploring-your-new-project)
-		- [The Project Header](User-Guide#the-project-header)
-		- [The Application Inventory](User-Guide#the-application-inventory)
-			- [Java Application Inventory Structure](User-Guide#java-application-inventory-structure)
-			- [.NET Framework Application Inventory Structure](User-Guide#net-framework-application-inventory-structure)
-		- [The Treemap](User-Guide#the-treemap)
-- [Connect Your Application to Code Pulse](User-Guide#connect-your-application-to-code-pulse)
-	- [Connecting Java Applications](User-Guide#connecting-java-applications)
-		- [Java Non-Web Applications](User-Guide#java-non-web-applications)
-		- [Java Apache Tomcat Applications](User-Guide#java-apache-tomcat-applications)
-		- [Java Eclipse Jetty Applications](User-Guide#java-eclipse-jetty-applications)
-		- [Java Tracing Filter](User-Guide#java-tracing-filter)
-	- [Connecting .NET Framework Applications](User-Guide#connecting-net-framework-applications)
-	    - [.NET Framework IIS Web Applications](User-Guide#net-framework-iis-web-applications)
-		- [.NET Framework Non-Web Applications](User-Guide#net-framework-non-web-applications)
-		- [.NET Framework IIS Express Applications](User-Guide#net-framework-iis-express-applications)		
-		- [.NET Tracing Filter](User-Guide#net-tracing-filter)
-- [Viewing a Trace](User-Guide#viewing-a-trace)
-	- [During Tracing](User-Guide#during-tracing)
-	- [The Treemap Legend](User-Guide#the-treemap-legend)
-	- [Recordings](User-Guide#recordings)
-	- [Colors](User-Guide#colors)
-	- [Source Code Viewer](User-Guide#source-code-viewer)
-		- [Source Code Viewer Limitations](User-Guide#source-code-viewer-limitations)
-	- [Java Trace Agent Limitations](User-Guide#java-trace-agent-limitations)
-		- [Complex Constructors](User-Guide#complex-constructors)
-		- [Large Methods](User-Guide#large-methods)
-	- [Stopping a Trace](User-Guide#stopping-a-trace)
-- [Managing Projects](User-Guide#managing-projects)
-	- [Sharing a Project](User-Guide#sharing-a-project)
-	- [Deleting a Project](User-Guide#deleting-a-project)
-- [Removing Code Pulse](User-Guide#removing-code-pulse)
-	- [Windows Uninstall](User-Guide#windows-uninstall)
-	- [.NET Framework Trace Agent Uninstall](User-Guide#net-framework-trace-agent-uninstall)
+	- [Starting Your First Trace](#starting-your-first-trace)
+- [Installation](#installation)
+  	- [Upgrading from Code Pulse 2.0](#upgrading-from-code-pulse-20)
+	- [Installing the Code Pulse Application](#installing-the-code-pulse-application)
+		- [Windows Instructions](#windows-instructions)
+		- [macOS Instructions](#macos-instructions)
+		- [Linux Instructions](#linux-instructions)
+	- [Installing the Code Pulse Trace Agents](#installing-the-code-pulse-trace-agents)
+		- [Java Trace Agent Instructions](#java-trace-agent-instructions)
+		- [.NET Framework Trace Agent Instructions](#net-framework-trace-agent-instructions)
+- [Creating a Project](#creating-a-project)
+	- [Packaging Your Java Application](#packaging-your-java-application)
+	- [Packaging Your .NET Framework Application](#packaging-your-net-framework-application)
+	- [Uploading Your Input File](#uploading-your-input-file)
+	- [Exploring Your New Project](#exploring-your-new-project)
+		- [The Project Header](#the-project-header)
+		- [The Application Inventory](#the-application-inventory)
+			- [Java Application Inventory Structure](#java-application-inventory-structure)
+			- [.NET Framework Application Inventory Structure](#net-framework-application-inventory-structure)
+		- [The Treemap](#the-treemap)
+- [Connect Your Application to Code Pulse](#connect-your-application-to-code-pulse)
+	- [Connecting Java Applications](#connecting-java-applications)
+		- [Java Non-Web Applications](#java-non-web-applications)
+		- [Java Apache Tomcat Applications](#java-apache-tomcat-applications)
+		- [Java Eclipse Jetty Applications](#java-eclipse-jetty-applications)
+		- [Java Tracing Filter](#java-tracing-filter)
+	- [Connecting .NET Framework Applications](#connecting-net-framework-applications)
+	    - [.NET Framework IIS Web Applications](#net-framework-iis-web-applications)
+		- [.NET Framework Non-Web Applications](#net-framework-non-web-applications)
+		- [.NET Framework IIS Express Applications](#net-framework-iis-express-applications)		
+		- [.NET Tracing Filter](#net-tracing-filter)
+- [Viewing a Trace](#viewing-a-trace)
+	- [During Tracing](#during-tracing)
+	- [The Treemap Legend](#the-treemap-legend)
+	- [Recordings](#recordings)
+	- [Colors](#colors)
+	- [Source Code Viewer](#source-code-viewer)
+		- [Source Code Viewer Limitations](#source-code-viewer-limitations)
+	- [Java Trace Agent Limitations](#java-trace-agent-limitations)
+		- [Complex Constructors](#complex-constructors)
+		- [Large Methods](#large-methods)
+	- [Stopping a Trace](#stopping-a-trace)
+- [Managing Projects](#managing-projects)
+	- [Sharing a Project](#sharing-a-project)
+	- [Deleting a Project](#deleting-a-project)
+- [Removing Code Pulse](#removing-code-pulse)
+	- [Windows Uninstall](#windows-uninstall)
+	- [.NET Framework Trace Agent Uninstall](#net-framework-trace-agent-uninstall)
 
 # Introduction
 Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 & 4.
@@ -57,13 +57,13 @@ Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Li
 
 ## Starting Your First Trace
 
-Once you have completed the Code Pulse software [installation](User-Guide#installation), starting your first trace requires two steps:
+Once you have completed the Code Pulse software [installation](#installation), starting your first trace requires two steps:
 
-1. [Create a project in Code Pulse](User-Guide#creating-a-project) - this lets Code Pulse figure out what it needs to know about your application, and how to represent it to you.
+1. [Create a project in Code Pulse](#creating-a-project) - this lets Code Pulse figure out what it needs to know about your application, and how to represent it to you.
 
-2. [Connect your application to Code Pulse](User-Guide#connect-your-application-to-code-pulse) - this attaches a Code Pulse agent to your application, making code coverage data available to you in Code Pulse.
+2. [Connect your application to Code Pulse](#connect-your-application-to-code-pulse) - this attaches a Code Pulse agent to your application, making code coverage data available to you in Code Pulse.
 
-You can then use your application as you usually would and [view the tracing results](User-Guide#viewing-a-trace) in Code Pulse.
+You can then use your application as you usually would and [view the tracing results](#viewing-a-trace) in Code Pulse.
 
 # Installation
 
@@ -239,14 +239,14 @@ The Application Inventory shows a high level view of the components that Code Pu
 Each item in the application inventory has the following sections, listed from left to right:
 
  - **Expand/Collapse Button**: If the item has children in the package/group hierarchy, there will be a "+" button at the far left. Clicking the button expands the item's children. Clicking it again collapses the children.
- - **Selection Check Box**: Clicking this box selects the corresponding item and all of its children. Selected items are then displayed in the [Code Treemap](User-Guide#the-treemap).
+ - **Selection Check Box**: Clicking this box selects the corresponding item and all of its children. Selected items are then displayed in the [Code Treemap](#the-treemap).
  - **Name Label**: Displays the name of the package or group. Clicking the name also counts as clicking on the selection check box.
 
 	> **Note:** In some cases, Code Pulse needs to make the distinction between "classes in package 'com.foo.bar'" and "classes in package 'com.foo.bar' and any of its sub-packages". If there is the need to express the former ("classes in package 'com.foo.bar' but *not* its sub-packages), Code Pulse will generate a "\<self\>" node to represent it, as a child of the package it represents.
 
  - **Trace Selection Check Box**: This check box is used to determine which classes will be instrumented when Java tracing is in progress. Anything not checked here will not be considered for tracing. This is useful if you create your project by uploading a large Java application with aspects such as third-party dependencies that you don't want to trace. By default, Code Pulse will pick classes from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "JARs" group.
 
-	> **Note:** This applies only to Java projects. For .NET projects, use the [filter](User-Guide#net-tracing-filter) feature of the Code Pulse .NET Tracer.
+	> **Note:** This applies only to Java projects. For .NET projects, use the [filter](#net-tracing-filter) feature of the Code Pulse .NET Tracer.
 
  - **Method Count**: Shows the total number of methods found within the package/group and any of its children.
  - **% Coverage**: A bar chart that shows the percentage of methods that have been encountered by the trace (affected by any trace filters). While the trace is running, these bars will generally grow, as methods in the program are encountered.
@@ -286,7 +286,7 @@ Once you've connected your application to Code Pulse and started a trace, the tr
 
 This section describes how to connect a Code Pulse agent to your application.
 
-> **Note:** Connecting a Code Pulse agent to your application adds some overhead, so expect some slow down, especially when parts of your application run for the first time. Specifying filters can reduce overhead by limiting the scope of the tracing to a specific portion of your application. Refer to [Java Tracing Filter](User-Guide#java-tracing-filter) and [.NET Framework Tracing Filter](User-Guide#net-framework-tracing-filter) for details.
+> **Note:** Connecting a Code Pulse agent to your application adds some overhead, so expect some slow down, especially when parts of your application run for the first time. Specifying filters can reduce overhead by limiting the scope of the tracing to a specific portion of your application. Refer to [Java Tracing Filter](#java-tracing-filter) and [.NET Framework Tracing Filter](#net-framework-tracing-filter) for details.
 
 ## Connecting Java Applications
 
@@ -314,7 +314,7 @@ How you provide the `-javaagent` parameter to the JVM depends on your applicatio
 
 ### Java Non-Web Applications
 
-This section describes how to use the command line to connect the Java trace agent to your Java program. If your application is a web application, skip this section and follow the steps in either [Java Apache Tomcat Applications](User-Guide#java-apache-tomcat-applications) or [Java Eclipse Jetty Applications](User-Guide#java-eclipse-jetty-applications).
+This section describes how to use the command line to connect the Java trace agent to your Java program. If your application is a web application, skip this section and follow the steps in either [Java Apache Tomcat Applications](#java-apache-tomcat-applications) or [Java Eclipse Jetty Applications](#java-eclipse-jetty-applications).
 
 Once you have determined your `-javaagent` parameter, add it as the first argument to the command that is used to run your Java application. Let's look at an example. For this example, the `-javaagent` parameter will be
 `"-javaagent:C:/CodePulse/agent.jar=localhost:8765"` and the command that you would enter to run your Java application *without* tracing is `java -jar myapp.jar`. To run the application *with* tracing, add the `-javaagent` parameter as an extra argument in the command line:
@@ -478,7 +478,7 @@ At the right side of the Project Details page, you will find the *Treemap Legend
 
 ## The Treemap Legend
 
-As methods are called or JSP files visited, the treemap will flash highlight the corresponding node to indicate the real-time activity. In addition, these methods and/or JSP files that have been visited are then flagged as covered and get the *All Activity* color from the *Treemap Legend*. This color can be changed by clicking on the color swatch to the left of the *All Activity* text (see [Colors](User-Guide#colors) for details on how to do so).
+As methods are called or JSP files visited, the treemap will flash highlight the corresponding node to indicate the real-time activity. In addition, these methods and/or JSP files that have been visited are then flagged as covered and get the *All Activity* color from the *Treemap Legend*. This color can be changed by clicking on the color swatch to the left of the *All Activity* text (see [Colors](#colors) for details on how to do so).
 
 By default all the activity from the start of the trace is highlighted in the treemap for the currently selected code groupings. However, as needed you can elect to highlight trace activity from a number of different timing options by clicking on the activity ticker icon to the right of the *All Activity* legend entry.
 
