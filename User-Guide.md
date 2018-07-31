@@ -525,7 +525,11 @@ To change a control's associated color, click on the color swatch (the colored s
 
 If you ever want to go back to the default colors, you can use the *Reset colors* button at the bottom of the area.
 
-*All Activity* and *Overlaps* are always implicitly selected. The *All Activity* color is used as the default color for any method that was traced. If other selections are made, the *All Activity* color gives way to those other selections, and fades away to become less prominent. The *Overlaps* color is used when a method was traced by multiple selected recordings.
+*All Activity* and *Overlaps* are always implicitly selected. The *All Activity* color is used as the default color for any method that was traced. If other selections are made, the *All Activity* color gives way to those other selections, and fades away to become less prominent. 
+
+> **Note:** Treemap items colored using the activity filter color may fade when a recording gets selected, but the color displayed in the Treemap Legend stays the same.   
+
+The *Overlaps* color is used when a method was traced by multiple selected recordings.
 
 ## Source Code Viewer
 
