@@ -50,7 +50,7 @@
 	- [.NET Framework Trace Agent Uninstall](#net-framework-trace-agent-uninstall)
 
 # Introduction
-Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 & 4.
+Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 and 4.
 
 ![Code Pulse in Action](resources_/code-pulse-in-action.png)
 
@@ -205,11 +205,11 @@ Code Pulse links .NET source code to compiled .NET code by comparing the file pa
 
 ## Uploading Your Input File
 
-Once you have packaged your application into an input file, use the "Browse" button to open up a file picker dialog and select your file, or simply drag your input file straight from your file system to the "Drag a file here" area.
+Once you have packaged your application into an input file, use the "Browse for a file" button to open up a file picker dialog and select your file, or simply drag your input file straight from your file system to the "Drag a file here" area.
 
 ![New Project Form](resources_/create-project-form-filled.png)
 
-With the form filled in, click `OK` to submit it (or the "Cancel" button to reset what you changed). Code Pulse will add your project to the Project List displayed on the left and start working to create a new project by building application inventory items from what it finds in your input file. 
+With the form filled in, click `OK` to submit it (or the "Clear" button to reset what you changed). Code Pulse will add your project to the Project List displayed on the left and start working to create a new project by building application inventory items from what it finds in your input file. 
 
 If Code Pulse does not recognize any content in your input file, it will reject your upload and display an error message:
 
@@ -241,7 +241,7 @@ Each item in the application inventory has the following sections, listed from l
 
  - **Expand/Collapse Button**: If the item has children in the package/group hierarchy, there will be a "+" button at the far left. Clicking the button expands the item's children. Clicking it again collapses the children.
  - **Selection Check Box**: Clicking this box selects the corresponding item and all of its children. Selected items are then displayed in the [Code Treemap](#the-treemap).
- - **Name Label**: Displays the name of the package or group. Clicking the name also counts as clicking on the selection check box.
+ - **Name Label**: Displays the name of the package or group. Clicking the name also selects the check box.
 
 	> **Note:** In some cases, Code Pulse needs to make the distinction between "classes in package 'com.foo.bar'" and "classes in package 'com.foo.bar' and any of its sub-packages". If there is the need to express the former ("classes in package 'com.foo.bar' but *not* its sub-packages), Code Pulse will generate a "\<self\>" node to represent it, as a child of the package it represents.
 
@@ -531,7 +531,7 @@ If you ever want to go back to the default colors, you can use the *Reset colors
 
 When you click a code treemap item, Code Pulse opens its source code viewer. If you created your Code Pulse project from an input file that included source code and source code is available for the treemap item you clicked, Code Pulse displays the related method source code and source file path. If the project's input file did not contain source code for the item you clicked, then Code Pulse displays the "Source unavailable" message.
 
-The source code viewer appears on top of the code treemap. You can dismiss the source code viewer and restore your view of the treemap by clicking the close button in the upper right corner of the display.
+You can dismiss the source code viewer and restore your view of the treemap by clicking the close button in the upper right corner of the display.
 
 ![Source Code Viewer](resources_/source-code-viewer-java.png)
 
