@@ -129,7 +129,7 @@ If a problem occurs during startup, the application log might provide additional
 
 On Linux, Code Pulse is distributed as a `.zip` file. Download the `.zip` and extract it to a folder of your choosing.
 
-> **Note:** You'll need to make sure that you can run NW.js applications before running codepulse.
+> **Note:** You'll need to make sure that you can run an NW.js application like codepulse. For example, after a Minimal Installation of Ubuntu 18.04, you may need to run both "sudo apt install libgconf2-4" and "sudo apt-get install libcanberra-gtk-module" before you can successfully run codepulse.
 
 To run `codepulse` from the shell, you might need to add the executable flag first (`chmod +x codepulse`). Additionally, `jre/bin/java` and `dotnet-symbol-service/SymbolService` must also have the executable flag. Code Pulse will try to add missing executable flags for `java` and `SymbolService`, but if Code Pulse does not have write access to the files, you must add the executable flag with the `chmod` command (`chmod +x jre/bin/java` and `chmod +x dotnet-symbol-service/SymbolService`).
 
