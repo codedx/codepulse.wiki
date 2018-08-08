@@ -1,8 +1,0 @@
- - [Home](Home)
- - [Installation](Installation)
- - [Creating Projects](Creating-Projects)
- - [Sharing Projects](Sharing-Projects)
- - [Managing Projects](Managing-Projects)
- - [Exploring Projects](Exploring-Projects)
- - [Agent Configuration](Agent-Configuration)
- - [Tracing Projects](Tracing-Projects)

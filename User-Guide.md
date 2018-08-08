@@ -1,4 +1,4 @@
-- [Introduction](#introduction)
+﻿- [Introduction](#introduction)
 	- [Starting Your First Trace](#starting-your-first-trace)
 - [Installation](#installation)
   	- [Upgrading from Code Pulse 2.0](#upgrading-from-code-pulse-20)
@@ -52,7 +52,7 @@
 # Introduction
 Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 and 4.
 
-![Code Pulse in Action](resources_/code-pulse-in-action.png)
+![Code Pulse in Action](resources/code-pulse-in-action.png)
 
 "Tracing" refers to using a Code Pulse agent, or tracer, to observe activity within your application. During tracing, the agent gathers the code coverage activity it discovers and sends it to the Code Pulse application where you can view the coverage details using the Code Treemap and Source Code Viewer.
 
@@ -83,27 +83,27 @@ Code Pulse supports 64-bit versions of Windows, Linux, and macOS. The Code Pulse
 ### Windows Instructions
 On Windows, Code Pulse is distributed as a `.zip` file. Download the `.zip`, extract it to a folder of your choosing, and run the `CodePulse.Win64.msi` Windows Installer program to start the installation.
 
-![Code Pulse Windows Installer](resources_/code-pulse-windows-installer.png)
+![Code Pulse Windows Installer](resources/code-pulse-windows-installer.png)
 
 Click `Next` and check the box to agree to the license terms and conditions.
 
-![Code Pulse Windows Installer License](resources_/code-pulse-windows-installer-license.png)
+![Code Pulse Windows Installer License](resources/code-pulse-windows-installer-license.png)
 
 Click `Next` to open the Destination Folder window. By default, Code Pulse will install to the `C:\Program Files\Code Pulse` folder. Click `Change...` to select an alternate folder.
 
-![Code Pulse Windows Installer Destination](resources_/code-pulse-windows-installer-destination.png)
+![Code Pulse Windows Installer Destination](resources/code-pulse-windows-installer-destination.png)
 
 > Note: The installation will abort if a previous version of Code Pulse is found in the destination folder you specify. Installing Code Pulse over a prior version may cause run-time errors, so the installer aborts if it detects an `app`, `backend`, `jre`, or `locales` folder in the destination folder.
 
-> ![Code Pulse Windows Installer Old Version](resources_/code-pulse-windows-installer-oldversion.png)
+> ![Code Pulse Windows Installer Old Version](resources/code-pulse-windows-installer-oldversion.png)
 
 After specifying the destination folder, click `Next` and `Install` to start the installation.
 
-![Code Pulse Windows Installer Install](resources_/code-pulse-windows-installer-install.png)
+![Code Pulse Windows Installer Install](resources/code-pulse-windows-installer-install.png)
 
 The installer may prompt to run with elevated permissions. When the installation completes, you will see the "Thank you for installing Code Pulse" message shown below.
 
-![Code Pulse Windows Installer Complete](resources_/code-pulse-windows-installer-complete.png)
+![Code Pulse Windows Installer Complete](resources/code-pulse-windows-installer-complete.png)
 
 You can launch Code Pulse by finding the Code Pulse icon in the Windows Start menu. Code Pulse may take a couple of seconds to start up.
 
@@ -159,11 +159,11 @@ First, locate the `CodePulse.DotNet.Tracer.Installer.html` file. After running t
 
 Open `CodePulse.DotNet.Tracer.Install.html` and click the Download button to download the installation program.
 
-![Code Pulse .NET Tracer Download](resources_/code-pulse-dotnet-tracer-download.png)
+![Code Pulse .NET Tracer Download](resources/code-pulse-dotnet-tracer-download.png)
 
 Unzip the file you downloaded and run `CodePulse.DotNet.Tracer.Installer.exe` to start the installation of the 32-bit and 64-bit components of the Code Pulse .NET Tracer application. The Code Pulse .NET Tracer depends on version 4.5.2 of the .NET Framework. If your system does not support that .NET Framework version, the installer will run a .NET Framework setup program.
 
-![Code Pulse .NET Tracer Installer](resources_/code-pulse-dotnet-tracer-installer.png)
+![Code Pulse .NET Tracer Installer](resources/code-pulse-dotnet-tracer-installer.png)
 
 Agree to the license terms and conditions by checking the box, and then click Install. The installer may prompt to run with elevated permissions. On a 32-bit version of Windows, the installation program installs `CodePulse.DotNet.Tracer.exe` to the "C:\Program Files\Code Pulse .NET Tracer" folder. On a 64-bit version of Windows, the installation program installs `CodePulse.DotNet.Tracer.exe` to the "C:\Program Files (x86)\Code Pulse .NET Tracer" folder.
 
@@ -171,7 +171,7 @@ Agree to the license terms and conditions by checking the box, and then click In
 
 To create a project, Code Pulse needs two things; a name, and an input file.
 
-![Blank New Project Form](resources_/create-project-form-blank.png)
+![Blank New Project Form](resources/create-project-form-blank.png)
 
 The name can be whatever you want it to be. It is simply used to help distinguish one project from another. You should try to pick different names for each project that you make. If you name everything the same thing, Code Pulse won't be confused, but you might. Don't worry about picking the perfect name up front, you can always change it later.
 
@@ -199,7 +199,7 @@ Code Pulse discovers compiled code in the input file when it establishes a new p
 
 > **Note:** You can use Visual Studio's Publish tool to alter the pre-compilation settings of your ASP.NET MVC application. To configure your web application so that Code Pulse can display code coverage for your ASP.NET MVC views, use the Visual Studio Publish tool to open the File Publish Options, check `Precompile during publishing`, click Configure, check `Emit debug information`, and uncheck `Allow precompiled site to be updatable`.
 >
-> ![Advanced Precompile Settings](resources_/precompile.png)
+> ![Advanced Precompile Settings](resources/precompile.png)
 
 Code Pulse links .NET source code to compiled .NET code by comparing the file path of a .NET source code file, relative to an input file, to the absolute file path found in a `.pdb` file. The root folder of a .NET source tree should appear under the root folder of an input file. For example, consider a file named Main.cs stored on disk in a folder C:\Code\MyApp\Main.cs. Compiling Main.cs generates a program named Main.exe with a `.pdb` file named Main.pdb. Code Pulse will link MyApp\Main.cs to Main.exe provided that the MyApp folder appears at the root of an input `.zip` file. Unlike the Java case, storing the MyApp folder in a source folder in the root directory of the archive would not work because Code Pulse would not match the Main.cs relative directory path (source\MyApp) with the absolute directory path pulled from the `.pdb` file (C:\Code\MyApp).
 
@@ -207,13 +207,13 @@ Code Pulse links .NET source code to compiled .NET code by comparing the file pa
 
 Once you have packaged your application into an input file, use the "Browse for a file" button to open up a file picker dialog and select your file, or simply drag your input file straight from your file system to the "Drag a file here" area.
 
-![New Project Form](resources_/create-project-form-filled.png)
+![New Project Form](resources/create-project-form-filled.png)
 
 With the form filled in, click `OK` to submit it (or the "Clear" button to reset what you changed). Code Pulse will add your project to the Project List displayed on the left and start working to create a new project by building application inventory items from what it finds in your input file. 
 
 If Code Pulse does not recognize any content in your input file, it will reject your upload and display an error message:
 
-![Invalid Input File](resources_/create-project-form-invalid.png)
+![Invalid Input File](resources/create-project-form-invalid.png)
 
 The processing time will depend on the size of your input file and could take a few minutes to complete. Once the data is ready, Code Pulse will show the Project Details screen, which you can return to at any time using the Project List.
 
@@ -225,7 +225,7 @@ The Project Details screen includes the Project Header, Application Inventory, a
 
 At the top of the screen, the header contains a bunch of info.
 
-![Project Header](resources_/project-header.png)
+![Project Header](resources/project-header.png)
 
 The "Projects" button slides the Project List into view. To the right of the "Projects" button, the current project's name is displayed. If the project happens to have the same name as another project, you'll see a warning suggesting that you change the name. You can change a project's name by clicking on its name display in this header area, typing a new name in the text field that appears, and then pressing Enter.
 
@@ -235,7 +235,7 @@ The "Export" link can be used to export a copy of your project for sharing with 
 
 The Application Inventory shows a high level view of the components that Code Pulse analyzed in your project. The inventory is represented as a tree list; each component is represented as an item in the list, and each component's children are represented as sub-items of its respective item.
 
-![Application Inventory](resources_/application-inventory.png)
+![Application Inventory](resources/application-inventory.png)
 
 Each item in the application inventory has the following sections, listed from left to right:
 
@@ -258,15 +258,15 @@ Each item in the application inventory has the following sections, listed from l
 
 When you create a new project, Code Pulse runs the [OWASP Dependency-Check](https://www.owasp.org/index.php/OWASP_Dependency_Check) tool on the application you packaged. When the results are available, Code Pulse adds to the Application Inventory an icon that shows the number of vulnerable dependencies found in the Dependency-Check report. A green icon containing a zero means that the tool did not found any vulnerable dependencies. 
 
-![Dependency-Check No Vulnerable Dependencies](resources_/dependency-check-no-vulnerable-dependencies.png)
+![Dependency-Check No Vulnerable Dependencies](resources/dependency-check-no-vulnerable-dependencies.png)
 
 A red icon represents a report containing one or more vulnerable dependencies. You can click a red icon to access a link to the full report:
 
-![Dependency-Check Vulnerable Dependencies](resources_/dependency-check.png)
+![Dependency-Check Vulnerable Dependencies](resources/dependency-check.png)
 
 Click *Full report* to open the report generated by the Dependency-Check tool:
 
-![Dependency-Check Report](resources_/dependency-check-full-report.png)
+![Dependency-Check Report](resources/dependency-check-full-report.png)
 
 **Note:** When you export a project, the Dependency-Check data is not included.
 
@@ -284,15 +284,15 @@ A [treemap](http://en.wikipedia.org/wiki/Treemapping) is a visualization that di
 
 When you open the Project Details screen, the treemap is hidden in a "drawer." To "open" the drawer, click on the button with the triangle icon in the Application Inventory header. Initially, the treemap will only show a prompt asking you to select items from the application inventory:
 
-![Empty Treemap](resources_/treemap-empty.png)
+![Empty Treemap](resources/treemap-empty.png)
 
 The selection of application inventory items controls the contents of the treemap. No selection means no content. By selecting an item like `com.foo.bar` from the "Classes" group, the treemap will change to display a visualization of the packages, classes, and methods within `com.foo.bar`.
 
-![Populated Treemap](resources_/treemap-populated.png)
+![Populated Treemap](resources/treemap-populated.png)
 
 Once you've selected something for the treemap to display, hovering the mouse over the treemap will display a tooltip with more info about the particular "node" you are pointing to. In all cases, it will display some contextual information about where the node exists; for example, if you point to a method, the tooltip will show you what package and class that method belongs to. Also for methods, the tooltip's title shows the method's "signature" (i.e. `public void foo(Object, String)`) If a node has not been selected for tracing (by the Trace check box in the Application Inventory), it is indicated in the tooltip.
 
-![Treemap Tooltip](resources_/treemap-tooltip-not-traced.png)
+![Treemap Tooltip](resources/treemap-tooltip-not-traced.png)
 
 The area of each method displayed in the treemap is proportional to the number of instructions ([Java instructions](http://en.wikipedia.org/wiki/Java_bytecode_instruction_listings) or [.NET Framework instructions](https://en.wikipedia.org/wiki/List_of_CIL_instructions)) in the method. Classes are sized to fit their children, and packages (and groups) are sized to fit their own children plus a small area to show their name.
 The name area is not always wide enough to fit the entire name. For example, a package named `com.example.foo.bar.example` may be displayed as "example" because the area wasn't wide enough to fit the entire text. You can always see the full text in the tooltip by mousing over the package's title area.
@@ -311,7 +311,7 @@ The `-javaagent` parameter allows you to hook your Java application into Code Pu
 
 The Code Pulse Settings window, accessible by clicking the gear icon in the upper right corner of the Project Details page, includes a Settings for Java section that shows an example `-javaagent` parameter.
 
-![Settings for Java](resources_/trace-settings.png)
+![Settings for Java](resources/trace-settings.png)
 
 You can also create the `-javaagent` parameter from scratch using the string below by replacing `</path/to/agent.jar>` with the actual path where you found your `agent.jar` file, and `<port>` with the port number Code Pulse expects to use.
 
@@ -340,7 +340,7 @@ Once you have determined your `-javaagent` parameter, add it as the first argume
 
 If everything goes well, your application should start up and initiate a connection to Code Pulse. You can start the trace by clicking the "this project" link in the following notification popup on your screen:
 
-![Connect Trace](resources_/trace-connected-status.png)
+![Connect Trace](resources/trace-connected-status.png)
 
 > **Note:** If the current project you're viewing isn't the one you want to associate the trace with, you have the option of selecting a different project, including creating a new one if needed.
 
@@ -362,11 +362,11 @@ If you are not running Tomcat as a service on Windows, you can modify (or create
 
 The recommended way to configure Tomcat if it is installed as a Windows Service is to use the Tomcat Service Manager, which can be found in the Start menu at Apache Tomcat › Configure Tomcat. Go to the Java tab, and in Java Options, add the `-javaagent` parameter on its own line.
 
-![Apache Tomcat Config](resources_/apache-tomcat-config.png)
+![Apache Tomcat Config](resources/apache-tomcat-config.png)
 
 With Code Pulse running, restart Apache Tomcat after updating its configuration and accept the trace connection in Code Pulse to allow Apache Tomcat to initialize.
 
-![Connect Trace](resources_/trace-connected-status.png)
+![Connect Trace](resources/trace-connected-status.png)
 
 > **Note:** If the current project you're viewing isn't the one you want to associate the trace with, you have the option of selecting a different project, including creating a new one if needed.
 
@@ -389,7 +389,7 @@ Jetty supports the use of configuration files to control startup as well. You ma
 
 With Code Pulse running, restart Eclipse Jetty after updating its configuration and accept the trace connection in Code Pulse to allow Eclipse Jetty to initialize.
 
-![Connect Trace](resources_/trace-connected-status.png)
+![Connect Trace](resources/trace-connected-status.png)
 
 > **Note:** If the current project you're viewing isn't the one you want to associate the trace with, you have the option of selecting a different project, including creating a new one if needed.
 
@@ -401,7 +401,7 @@ Shutting down the application will cause the trace to end.
 
 The Java agent's communication with Code Pulse adds some overhead, so expect some slow down, especially when parts of the application run for the first time. After creating a Code Pulse project and before connecting the Java agent to your Java application, review the trace settings in the Application Inventory. The Trace check box alongside each Application Inventory item is used to determine which classes will be instrumented when tracing is in progress. Unchecking anything that you do not want to trace will reduce the tracing overhead that may noticeably slow down your application at run-time.
 
-![Java Trace Settings](resources_/code-pulse-java-trace-settings.png)
+![Java Trace Settings](resources/code-pulse-java-trace-settings.png)
 
 > **Note:** The number of items you trace affects the performance of your application when running it with Code Pulse. By default, Code Pulse will check items from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "JARS" group.
 
@@ -409,7 +409,7 @@ The Java agent's communication with Code Pulse adds some overhead, so expect som
 
 The Code Pulse .NET Tracer supports two modes: App Profiling and IIS Web App Profiling. The Code Pulse Settings window, accessible by clicking the gear icon in the upper right corner of the Project Details page, includes a Settings for .NET section that shows example usages of each mode.
 
-![Settings for .NET](resources_/trace-settings.png)
+![Settings for .NET](resources/trace-settings.png)
 
 How you run the Code Pulse .NET Tracer depends on your application type.
 
@@ -431,7 +431,7 @@ Assuming an IIS .NET Framework web application named ContosoU located at C:\inet
 
 The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, select a project, wait for the connection, and start a trace" message. Return to Code Pulse and accept the connection to start the trace. The World Wide Web Publishing Service will then restart to bring the trace online.
 
-![IIS Trace](resources_/code-pulse-iis-trace.png)
+![IIS Trace](resources/code-pulse-iis-trace.png)
 
 The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
@@ -479,7 +479,7 @@ You can specify a filter based on namespace by using a wildcard filter to ignore
 
 Once a Code Pulse agent is connected to your application and you have approved the connection in the Code Pulse application, the trace status indicator at the top right of the application will change to its running state indicating that the agent is active and sending data as expected to Code Pulse.
 
-![Trace Active Status](resources_/trace-active-status.png)
+![Trace Active Status](resources/trace-active-status.png)
 
 ## During Tracing
 
@@ -487,11 +487,11 @@ While tracing your application, Code Pulse listens to find out which methods wer
 
 Code Pulse is a code coverage tool, so of course it helps you see how many of the methods were called overall. The best way to see the total run-time code coverage of your program is to watch the application inventory's *% Coverage* column. Each item has a bar fill that indicates the percentage of methods belonging to that item that were called during tracing. Another way is to watch the treemap. Since it colors items based on whether they were encountered during tracing, you can get a rough idea of what proportion of the program was actually executed by seeing how much of the treemap is colored in.
 
-![Code Treemap](resources_/treemap-overlaps.png)
+![Code Treemap](resources/treemap-overlaps.png)
 
 At the right side of the Project Details page, you will find the *Treemap Legend* area followed by the *Recordings* area.
 
-![Treemap Legend and Recordings](resources_/trace-controls.png)
+![Treemap Legend and Recordings](resources/trace-controls.png)
 
 ## The Treemap Legend
 
@@ -499,7 +499,7 @@ As methods are called or JSP files visited, the treemap will flash highlight the
 
 By default all the activity from the start of the trace is highlighted in the treemap for the currently selected code groupings. However, as needed you can elect to highlight trace activity from a number of different timing options by clicking on the activity ticker icon to the right of the *All Activity* legend entry.
 
-![Activity](resources_/treemap-legend-timed-activity.png)
+![Activity](resources/treemap-legend-timed-activity.png)
 
 ## Recordings
 
@@ -507,13 +507,13 @@ To enable trace activity organization, *Recordings* are made available to the us
 
 To start a recording, simply click the *Start a Recording* button. *(Note: the Start a Recording button is only enabled while tracing.)* New recordings are initially untitled. You can change a recording's name at any time via the recording's drop-down menu.
 
-![Recordings](resources_/trace-controls-recording-options.png)
+![Recordings](resources/trace-controls-recording-options.png)
 
 You can stop or delete existing recordings at any time, from their drop-down menu. Once a recording is stopped, it does not start again. Any new activity in the traced application will be ignored by that recording. A stopped recording remembers all activity that it saw while it was running, so it can still be selected to view its information. Deleting a recording completely removes it, and cannot be undone. **However, note that deleting a recording does not delete the coverage information that was tracked for the overall trace. Recordings are merely time markers and do not "own" the trace data they group.**
 
 By selecting a recording the rest of the screen reacts displaying information about the traced methods that were called during that recording. To select one, simply click on its name. The *Application Inventory* will update its *% Coverage* column to reflect the methods covered by the selected recording. When there is no selection, the coverage data is for the entire trace, regardless of recordings. The treemap will update its colors to indicate which of the displayed methods were traced during the selected recording. If multiple recordings are selected, and a method was traced by more than one of them, the treemap will use the *Overlaps* color, rather than randomly choosing a recording's color. The treemap's tooltips will also show information about which recordings observed their respective methods.
 
-![Recording Selection](resources_/treemap-recording-selected.png)
+![Recording Selection](resources/treemap-recording-selected.png)
 
 Your selections under Treemap Legend and Recordings affect what coverage information is shown in the application inventory and the treemap. With default setttings, Code Pulse will show you the grand total of coverage. When you select a recording or change the timing filter, it shows you the coverage information specific to what you selected. 
 
@@ -537,7 +537,7 @@ When you click a code treemap item, Code Pulse opens its source code viewer. If 
 
 You can dismiss the source code viewer and restore your view of the treemap by clicking the close button in the upper right corner of the display.
 
-![Source Code Viewer](resources_/source-code-viewer-java.png)
+![Source Code Viewer](resources/source-code-viewer-java.png)
 
 The Java trace agent and the .NET Framework trace agent both report code coverage for source locations. Code Pulse defines a source location as a piece of code that a Code Pulse agent can observe as having been run during program execution. A source location refers to a portion of the source code. It could span multiple lines or be a partial line.
 
@@ -557,21 +557,21 @@ There are cases for both Java and .NET where ambiguity can arise in the source c
 
 For the Java case shown below, Code Pulse applied a green highlight from one end of line 70 to the other. Line 70 includes a conditional call to `Method9()`, one that occurs when the value of `lastNumberInput` is `9`. In our case, `lastNumberInput` was `1` at run-time, so a call to `Method9()` did not take place. Since Code Pulse typically highlights entire lines of Java source code, multiple statements on a single line can create an ambiguous display.
 
-![Main.java](resources_/main-java.png)
+![Main.java](resources/main-java.png)
 
 Here's C# code that's similar to the Java example:
 
-![Main.cs](resources_/main-dotnet.png)
+![Main.cs](resources/main-dotnet.png)
 
 Like the Java case, the value of `lastNumberInput` was `1` at run-time. Code Pulse applied a green highlight to line 83, but it used a darker green highlight to show how the agent detected only one of two sequence points on line 83 as having been run. The .NET tracer works at the sequence point level and can handle multiple sequence points on the same line. The absence of the dark green highlight on `Method9()` indicates that the method was not run.
 
 Source code may include one or more branch points. Let's look at the code coverage detected for a few other lines of a program written in both Java and C#. For the Java case shown below, Code Pulse applied a green highlight to line 70. The highlight on line 72 means that `Method9()` ran, and that means that one of the two equality tests on line 70 evaluated to true. However, it is impossible to tell which one from what's displayed.
 
-![Main2.java](resources_/main2-java.png)
+![Main2.java](resources/main2-java.png)
 
 The .NET case below shows a similar issue. If a sequence point contains multiple branch points, such as an `if` statement with two or more equality tests, Code Pulse does not identify the individual branch points that ran. It will instead use a dark green highlight color to highlight the entire sequence point representing the `if` statement. This ambiguity makes it difficult to see the conditions under which a particular branch of code ran.
 
-![Main2.cs](resources_/main2-dotnet.png)
+![Main2.cs](resources/main2-dotnet.png)
 
 ## Java Trace Agent Limitations
 
@@ -593,13 +593,13 @@ Large methods may fail to instrument if they become larger than 64KB. If this oc
 
 To stop an active trace you can either stop it from Code Pulse or just stop the target application itself. When you stop the target application, the tracer will send any remaining data to Code Pulse. Alternatively, to stop the trace from Code Pulse, click on the trace status button (the gear icon at the top right of the application) and select the *Stop Tracing* button. *Note that this button is only visible when a trace is active*.
 
-![Code Pulse Stop Trace](resources_/trace-stop-button.png)
+![Code Pulse Stop Trace](resources/trace-stop-button.png)
 
 # Managing Projects
 
 As you create and import projects, they will be added into the Project List. It lets you can navigate between projects, export them for sharing, and delete them. The Project List can be found anywhere you go in Code Pulse. On the main screen, it's featured prominently on the side. On the Project Details screen, it is hidden at first, but will slide into view when you click the "Projects" button at the top.
 
-![Project List](resources_/project-list-2-items.png)
+![Project List](resources/project-list-2-items.png)
 
 Each item in the project list has the following parts:
 
@@ -611,7 +611,7 @@ Each item in the project list has the following parts:
 
 When accessing the project list from a Project Details screen, you'll see two extra buttons at the bottom of the list area; one for creating a new project, and one for importing an exported project file. These buttons will bring you to their respective forms on the main screen.
 
-![Project List - Project Details Page](resources_/project-list-on-details-page.png)
+![Project List - Project Details Page](resources/project-list-on-details-page.png)
 
 ## Sharing a Project
 
@@ -621,19 +621,19 @@ A `.pulse` file can be given to a friend or coworker (or whoever you want!). If 
 
 If someone sends you a project that they exported, you can import it using the Import Project form. Projects created from importing `.pulse` files will not include Dependency-Check results/reports.
 
-![Blank Import Project Form](resources_/import-project-form-blank.png)
+![Blank Import Project Form](resources/import-project-form-blank.png)
 
 You can get to the Import Project form from Code Pulse's home screen by clicking the tab at the top. From anywhere else, just open the project list and click the "Import Project" button.
 
 The Import Project form and its controls are similar to the New Project form, except that you don't need to pick a name; the name is included in the exported project file. All you have to do is pick the project file (it has a `.pulse` file extension) that you want to import, then click OK.
 
-![Import Project Form](resources_/import-project-form-filled.png)
+![Import Project Form](resources/import-project-form-filled.png)
 
 ## Deleting a Project
 
 When you click the delete link, Code Pulse will display a confirmation dialog. Click OK to delete the project. Deleted projects cannot be recovered.
 
-![Delete Project](resources_/notification-project-delete.png)
+![Delete Project](resources/notification-project-delete.png)
 
 # Removing Code Pulse
 
@@ -643,10 +643,10 @@ On macOS and Linux, you can simply delete the Code Pulse files from your file sy
 
 To uninstall Code Pulse, locate the "Code Pulse" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
 
-![Uninstall Code Pulse](resources_/code-pulse-windows-uninstall.png)
+![Uninstall Code Pulse](resources/code-pulse-windows-uninstall.png)
 
 ## .NET Framework Trace Agent Uninstall
 
 To uninstall the Code Pulse .NET Tracer, locate the "Code Pulse .NET Tracer" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
 
-![Uninstall Code Pulse .NET Tracer](resources_/code-pulse-dotnet-tracer-uninstall.png)
+![Uninstall Code Pulse .NET Tracer](resources/code-pulse-dotnet-tracer-uninstall.png)
