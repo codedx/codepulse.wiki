@@ -1,4 +1,4 @@
-﻿- [Introduction](#introduction)
+- [Introduction](#introduction)
 	- [Starting Your First Trace](#starting-your-first-trace)
 - [Installation](#installation)
   	- [Upgrading from Code Pulse 2.0](#upgrading-from-code-pulse-20)
@@ -191,6 +191,8 @@ Code Pulse supports Java JSP files and stores them separately within the applica
 
 Code Pulse links Java source code to compiled Java code by matching the path location of a Java source code file to the package name associated with compiled code. For example, it links a file named main.java found in the source\com\codedx\myapp folder of an uploaded archive file with the compiled Java code for type com.codedx.myapp.main. If uploading a Java archive, the main.java file can appear in any folder provided that the directory path ends with com\codedx\myapp.
 
+> **Note:** Code Pulse can read source code from .java and .jsp files.
+
 ## Packaging Your .NET Framework Application
 
 For .NET programs, upload a `.zip` file containing .NET assembly files (`.dll`/`.exe`) and related symbol files (`.pdb`).
@@ -202,6 +204,8 @@ Code Pulse discovers compiled code in the input file when it establishes a new p
 > ![Advanced Precompile Settings](resources/precompile.png)
 
 Code Pulse links .NET source code to compiled .NET code by comparing the file path of a .NET source code file, relative to an input file, to the absolute file path found in a `.pdb` file. The root folder of a .NET source tree should appear under the root folder of an input file. For example, consider a file named Main.cs stored on disk in a folder C:\Code\MyApp\Main.cs. Compiling Main.cs generates a program named Main.exe with a `.pdb` file named Main.pdb. Code Pulse will link MyApp\Main.cs to Main.exe provided that the MyApp folder appears at the root of an input `.zip` file. Unlike the Java case, storing the MyApp folder in a source folder in the root directory of the archive would not work because Code Pulse would not match the Main.cs relative directory path (source\MyApp) with the absolute directory path pulled from the `.pdb` file (C:\Code\MyApp).
+
+> **Note:** Code Pulse can read source code from .cs, .vb, .fs, .cpp,  and .h files.
 
 ## Uploading Your Input File
 
