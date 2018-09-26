@@ -260,7 +260,11 @@ Each item in the application inventory has the following sections, listed from l
 
 #### Dependency-Check Report
 
-When you create a new project, Code Pulse runs the [OWASP Dependency-Check](https://www.owasp.org/index.php/OWASP_Dependency_Check) tool on the application you packaged. When the results are available, Code Pulse adds to the Application Inventory an icon that shows the number of vulnerable dependencies found in the Dependency-Check report. A green icon containing a zero means that the tool did not found any vulnerable dependencies. 
+When you create a new project, Code Pulse runs the bundled [OWASP Dependency-Check](https://www.owasp.org/index.php/OWASP_Dependency_Check) tool on the application you packaged. When the results are available, Code Pulse adds to the Application Inventory an icon that shows the number of vulnerable dependencies found in the Dependency-Check report. 
+
+> **Note:** The OWASP Dependency-Check tool requires Internet access as described [here](https://jeremylong.github.io/DependencyCheck/data/index.html). 
+
+A green icon containing a zero means that the tool did not found any vulnerable dependencies. 
 
 ![Dependency-Check No Vulnerable Dependencies](resources/dependency-check-no-vulnerable-dependencies.png)
 
