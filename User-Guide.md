@@ -44,8 +44,9 @@
 	- [Stopping a Trace](#stopping-a-trace)
 - [Identifying a Web Application Attack Surface](#identifying-a-web-application-attack-surface)
 	- [Surface Mode in Application Inventory](#surface-mode-in-application-inventory)
-	- [Source Viewer](#source-viewer)
-	- [Limitations](#limitations)
+	- [Surface in Source Viewer](#surface-in-source-viewer)
+	- [Surface Icons](#surface-icons)
+	- [Surface Limitations](#surface-limitations)
 - [Managing Projects](#managing-projects)
 	- [Sharing a Project](#sharing-a-project)
 	- [Deleting a Project](#deleting-a-project)
@@ -611,7 +612,39 @@ To stop an active trace you can either stop it from Code Pulse or just stop the 
 
 An application may contain a number of endpoints - URLs or locations where a web service can be accessed by a client application. These endpoints may allow an unauthorized user the ability to enter data or extract data from that environment. The sum of those different endpoints is known as the attack surface of an application.
 
-Code Pulse leverages the [Attack Surface Detector CLI](https://github.com/secdec/attack-surface-detector-cli "Attack Surface Detector CLI") (ASD) to find the attack surface and subsequently display it to you within Code Pulse. The ASD runs automatically for each project when it is ingested. Once ingestion is complete, surface information is available to Code Pulse for display. Nodes in the treemap are marked with an icon that indicates if the node - a method - is a surface method. The various markings used to indicate surface are as follows:
+Code Pulse leverages the [Attack Surface Detector CLI](https://github.com/secdec/attack-surface-detector-cli "Attack Surface Detector CLI") (ASD) to find the attack surface and subsequently display it to you within Code Pulse. The ASD runs automatically for each project when it is ingested. Once ingestion is complete, surface information is available to Code Pulse for display. Nodes in the treemap are marked with an icon that indicates if the node - a method - is a surface method.
+
+## Surface Mode in Application Inventory
+
+The application inventory provides access to functionality that will filter the treemap display to show only surface methods and will highlight in the application inventory only nodes that contain surface descendants. This functionality is accessed by toggling ON the surface mode button present under the application inventory title.
+
+![Surface Mode Toggle](resources/app-inv-surface-toggle.png)
+
+The surface mode button provides information about the state of surface methods within the application. Hovering over the button will display a tooltip which will indicate if the ASD is processing, indicate if there are results, or will provide a count of surface methods detected. In the case of a failure during processing, the button may also indicate an error has occurred.
+
+> **Note:** The surface mode button will be enabled when there are surface methods present. Otherwise, this button will be disabled.
+
+While surface mode is ON, the application inventory limits the selection of nodes to only leaf nodes that contain surface descendants. Other items in the application inventory are disabled.
+
+> **Note:** If surface mode is enabled when the count of surface methods goes to zero, the surface mode toggle will remain enabled so that you may toggle it off so that you can resume normal Code Pulse operations.
+
+![Surface Mode ON](resources/surface-mode-on.png)
+
+It is possible that there is an error while processing the attack surface for your application. In this case, the surface mode icon will turn a red color with tooltip text alerting you to the fact there has been an error in ASD processing.
+
+![Surface Mode ERROR](resources/surface-mode-error.png)
+
+## Surface in the Source Viewer
+
+The source viewer contains an indicator of whether the source method being viewed is a surface method or not. The ASD looks at source code for particular web frameworks, which initially determines if a method is a surface method or not. However, it is possible the ASD does not know about other frameworks that may also expose an endpoint that adds to the attack surface, so there is the ability to manually toggle whether a method is a surface method.
+
+![Surface Method Indicator in Source View](resources/source-surface-indicator.png)
+
+A method may be marked as either a surface method or not a surface method. This indicator displays that status and also allows you to override that status. By clicking the icon, you may toggle the surface status of the method to on or off.
+
+## Surface Icons
+
+The various markings used to indicate surface are as follows:
 
 ![Surface Off](resources/surface-off.png)
 
@@ -637,29 +670,7 @@ Due to the use of colors in the treemap, the surface marks in the treemap have a
 
 Notice in this screenshot that the red colored nodes have a light blue surface mark icon and the blue colored nodes have a yellow surface mark icon. This is due to the adaptive coloring to maintain high contrast with colored nodes.
 
-## Surface Mode in Application Inventory
-
-The application inventory provides access to functionality that will filter the treemap display to show only surface methods and will highlight in the application inventory only nodes that contain surface descendants. This functionality is accessed by toggling ON the surface mode button present under the application inventory title.
-
-![Surface Mode Toggle](resources/app-inv-surface-toggle.png)
-
-The surface mode button provides information about the state of surface methods within the application. Hovering over the button will display a tooltip which will indicate if the ASD is processing, indicate if there are results, or will provide a count of surface methods detected. In the case of a failure during processing, the button may also indicate an error has occurred.
-
-> **Note:** The surface mode button will be enabled when there are surface methods present. Otherwise, this button will be disabled.
-
-While surface mode is ON, the application inventory limits the selection of nodes to only leaf nodes that contain surface descendants. Other items in the application inventory are disabled.
-
-> **Note:** If surface mode is enabled when the count of surface methods goes to zero, the surface mode toggle will remain enabled so that you may toggle it off so that you can resume normal Code Pulse operations.
-
-## Source Viewer
-
-The source viewer contains an indicator of whether the source method being viewed is a surface method or not. 
-
-![Surface Method Indicator in Source View](resources/source-surface-indicator.png)
-
-A method may be marked as either a surface method or not a surface method. This indicator displays that status and also allows you to override that status. By clicking the icon, you may toggle the surface status of the method to on or off. This is particularly useful in cases where you may know there is an endpoint in a method that was not detected by the ASD. This will allow you to update the information and keep things accurate.
-
-## Limitations
+## Surface Limitations
 
 When a project is loaded, the ASD will run in the background working to detect the attack surface of the application. During this time, you can still interact with Code Pulse. If you load the treemap or view source for a method during this time, it's possible you will not get appropriate surface method indications. Once surface data is made available, these areas will work as expected.
 
