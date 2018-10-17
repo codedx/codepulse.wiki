@@ -630,7 +630,7 @@ While surface mode is ON, the application inventory limits the selection of node
 
 ![Surface Mode ON](resources/surface-mode-on.png)
 
-It is possible that there is an error while processing the attack surface for your application. In this case, the surface mode icon will turn a red color with tooltip text alerting you to the fact there has been an error in ASD processing.
+It is possible that an error can occur while processing the attack surface for your application. In this case, the surface mode icon will turn a red color with tooltip text alerting you to the fact there has been an error in ASD processing.
 
 ![Surface Mode ERROR](resources/surface-mode-error.png)
 
@@ -674,7 +674,7 @@ Notice in this screenshot that the red colored nodes have a light blue surface m
 
 When a project is loaded, the ASD will run in the background working to detect the attack surface of the application. During this time, you can still interact with Code Pulse. If you load the treemap or view source for a method during this time, it's possible you will not get appropriate surface method indications. Once surface data is made available, these areas will work as expected.
 
-Due to the layout of the treemap, we make use of two different icons to accomodate smaller and smaller spaces. It is possible, however, that the space available is too small. In such cases, the icon may be too small to see or may not be present at all.
+Due to the layout of the treemap, we make use of two different icons to accommodate smaller and smaller spaces. It is possible, however, that the space available is too small. In such cases, the icon may be too small to see or may not be present at all.
 
 > **Note:** This only affects the display in the treemap. Viewing the source of the method will still show the appropriate indicator.
 
