@@ -196,6 +196,8 @@ For Java programs, the input file must be a Java archive (`.jar`, `.war`, `.ear`
 
 As Code Pulse searches nested Java archives, it may find two or more Java methods with the same package, class, and method name. When this happens, the method will appear in multiple locations within the project's application inventory. During tracing, any code coverage detected for the duplicated method will appear alongside each related application inventory item.
 
+> **Note:** You cannot trace a class that does not include a package name. These classes show up under <default-package> in the Application Inventory.
+
 Code Pulse supports Java JSP files and stores them separately within the application inventory. While Code Pulse can read multiple `.war` files contained in the input file, it can represent only one instance of each unique JSP path in the application inventory and will log a warning if duplicate JSP files are detected when parsing an input file.
 
 Code Pulse links Java source code to compiled Java code by matching the path location of a Java source code file to the package name associated with compiled code. For example, it links a file named main.java found in the source\com\codedx\myapp folder of an uploaded archive file with the compiled Java code for type com.codedx.myapp.main. If uploading a Java archive, the main.java file can appear in any folder provided that the directory path ends with com\codedx\myapp.
