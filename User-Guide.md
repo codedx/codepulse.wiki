@@ -1,7 +1,7 @@
 - [Introduction](#introduction)
 	- [Starting Your First Trace](#starting-your-first-trace)
 - [Installation](#installation)
-  	- [Upgrading from Code Pulse 2.0](#upgrading-from-code-pulse-20)
+  	- [Upgrading from Code Pulse 2.0 and 2.5](#upgrading-from-code-pulse-20-and-25)
 	- [Installing the Code Pulse Application](#installing-the-code-pulse-application)
 		- [Windows Instructions](#windows-instructions)
 		- [macOS Instructions](#macos-instructions)
@@ -53,6 +53,10 @@
 - [Removing Code Pulse](#removing-code-pulse)
 	- [Windows Uninstall](#windows-uninstall)
 	- [.NET Framework Trace Agent Uninstall](#net-framework-trace-agent-uninstall)
+- [Viewing Code Pulse Logs](#viewing-code-pulse-logs)
+	- [On Windows](#on-windows)
+	- [On MacOS](#on-macos)
+	- [In the Console](#in-the-console)
 
 # Introduction
 Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 and 4.
@@ -75,11 +79,11 @@ You can then use your application as you usually would and [view the tracing res
 
 The Code Pulse software consists of two parts: the Code Pulse application and the Code Pulse trace agents. The Code Pulse application and the Java trace agent run on Windows, macOS, and Linux. The .NET Framework agent runs on Windows only.
 
-## Upgrading from Code Pulse 2.0
+## Upgrading from Code Pulse 2.0 and 2.5
 
-Code Pulse provides backward compatibility with the previous Code Pulse version by allowing you to import projects exported from Code Pulse 2.0. Before installing Code Pulse 2.5, use Code Pulse 2.0 to export any projects you want to load into Code Pulse 2.5.
+Code Pulse provides backward compatibility with previous Code Pulse versions by allowing you to import projects exported from Code Pulse 2.0 and 2.5. Before installing Code Pulse 2.6, use Code Pulse 2.0 or 2.5 to export any projects you want to load into Code Pulse 2.6.
 
-> **Note:** You must recreate your project if you want to use the new source code feature in Code Pulse 2.5.
+> **Note:** If your project was a 2.0 project, you must recreate your project if you want to use the new source code feature introduced in Code Pulse 2.5.
 
 ## Installing the Code Pulse Application
 
@@ -733,3 +737,19 @@ To uninstall Code Pulse, locate the "Code Pulse" entry in the list of installed 
 To uninstall the Code Pulse .NET Tracer, locate the "Code Pulse .NET Tracer" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
 
 ![Uninstall Code Pulse .NET Tracer](resources/code-pulse-dotnet-tracer-uninstall.png)
+
+# Viewing Code Pulse Logs
+
+Code Pulse has several mechanisms for viewing more detailed information about what is happening within Code Pulse. This information can be especially useful when trying to solve issues or to aid in other support-type requests.
+
+## On Windows
+
+The log files on a Windows Code Pulse version can be found in the directory `%APPDATA%\Code Dx\Code Pulse\log-files`.
+
+## On MacOS
+
+The log files on a MacOS Code Pulse version can be found in the directory `/Users/<userid>/Library/Application Support/Code Pulse/log-files/codepulse.log` where `<userid>` is the username.
+
+## In the Console
+
+You can add a command-line option to the codepulse.exe command to redirect the console log to standard error: `codepulse --enable-logging=stderr`.
