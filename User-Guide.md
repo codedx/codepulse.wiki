@@ -122,6 +122,8 @@ Code Pulse runs an embedded .NET Symbol Service that it uses when you upload an 
 
 If a problem occurs during startup, the application log might provide additional insight into the issue. To see the application log, run Code Pulse with the `--log` flag (e.g., `C:\Program Files\Code Pulse\codepulse.exe --log`) to display the log in a separate window.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 ### macOS Instructions
 
 On macOS, Code Pulse is distributed as a `.zip` file. Download the `.zip`, extract it to a folder of your choosing, and run the `Code Pulse` application. You can optionally move the application from the extracted directory to your Applications folder.
@@ -133,6 +135,8 @@ Code Pulse runs an embedded .NET Symbol Service that it uses when you upload an 
 If a problem occurs during startup, the application log might provide additional insight into the problem. To run the application from the command line, you'll need to navigate to the application folder via the command line. So, if you copied Code Pulse to the `Applications` folder, from Terminal do the following to display the log data in a separate window:
 
 `/Applications/Code\ Pulse.app/Contents/MacOS/nwjs --log`
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 ### Linux Instructions
 
@@ -147,6 +151,8 @@ Code Pulse runs an embedded .NET Symbol Service that it uses when you upload an 
 > **Note:** The .NET Symbol Service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
 
 If a problem occurs during startup, the application log might provide additional insight into the issue. To see the application log, run Code Pulse with the `--log` flag (e.g., `./codepulse.exe --log`) to display the log in a separate window.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 ### Installing the Code Pulse Trace Agents
 
@@ -346,6 +352,8 @@ To assist with any necessary troubleshooting, the Java agent can write messages 
 
 > **Note:** When specifying a log file in the `-javaagent` parameter, the account running your application must have write permission to the log file location.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 How you provide the `-javaagent` parameter to the JVM depends on your application type.
 
 ### Java Non-Web Applications
@@ -364,6 +372,8 @@ If everything goes well, your application should start up and initiate a connect
 > **Note:** If the current project you're viewing isn't the one you want to associate the trace with, you have the option of selecting a different project, including creating a new one if needed.
 
 Your application should appear to run exactly as it normally does. If something went wrong, you might see an error message in the console when you try to run your app. If you specified a log file in the `-javaagent` parameter, check the log for additional details.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 Closing the application will cause the trace to end.
 
@@ -391,6 +401,8 @@ With Code Pulse running, restart Apache Tomcat after updating its configuration 
 
 Your application should appear to run exactly as it normally does. If something went wrong and you specified a log file in the `-javaagent` parameter, check the log for additional details.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 Shutting down the application will cause the trace to end. 
 
 ### Java Eclipse Jetty Applications
@@ -413,6 +425,8 @@ With Code Pulse running, restart Eclipse Jetty after updating its configuration 
 > **Note:** If the current project you're viewing isn't the one you want to associate the trace with, you have the option of selecting a different project, including creating a new one if needed.
 
 Your application should appear to run exactly as it normally does. If something went wrong and you specified a log file in the `-javaagent` parameter, check the log for additional details.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 Shutting down the application will cause the trace to end. 
 
@@ -454,6 +468,8 @@ The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, sele
 
 The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 Press Enter to end the web application and the trace session. This is the recommended approach for ending a trace because it will also cause Code Pulse to send any code coverage data it recorded separate from a web request, such as calls to ASP.NET startup methods (e.g., Application_Start).
 
 If the World Wide Web Publishing Service stops, the trace will also end. 
@@ -471,6 +487,8 @@ To make a new trace connection for an executable .NET Framework program, enter t
 The value of `-SendVisitPointsTimerInterval` determines the number of milliseconds the Code Pulse .NET Tracer must wait before sending code coverage data to Code Pulse.
 
 If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 ### .NET Framework IIS Express Applications
 
