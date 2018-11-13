@@ -1,7 +1,7 @@
-﻿- [Introduction](#introduction)
+- [Introduction](#introduction)
 	- [Starting Your First Trace](#starting-your-first-trace)
 - [Installation](#installation)
-  	- [Upgrading from Code Pulse 2.0](#upgrading-from-code-pulse-20)
+  	- [Upgrading from Code Pulse 2.0 and 2.5](#upgrading-from-code-pulse-20-and-25)
 	- [Installing the Code Pulse Application](#installing-the-code-pulse-application)
 		- [Windows Instructions](#windows-instructions)
 		- [macOS Instructions](#macos-instructions)
@@ -42,12 +42,21 @@
 		- [Complex Constructors](#complex-constructors)
 		- [Large Methods](#large-methods)
 	- [Stopping a Trace](#stopping-a-trace)
+- [Identifying a Web Application Attack Surface](#identifying-a-web-application-attack-surface)
+	- [Surface Mode in Application Inventory](#surface-mode-in-application-inventory)
+	- [Surface in Source Viewer](#surface-in-source-viewer)
+	- [Surface Icons](#surface-icons)
+	- [Surface Limitations](#surface-limitations)
 - [Managing Projects](#managing-projects)
 	- [Sharing a Project](#sharing-a-project)
 	- [Deleting a Project](#deleting-a-project)
 - [Removing Code Pulse](#removing-code-pulse)
 	- [Windows Uninstall](#windows-uninstall)
 	- [.NET Framework Trace Agent Uninstall](#net-framework-trace-agent-uninstall)
+- [Viewing Code Pulse Logs](#viewing-code-pulse-logs)
+	- [On Windows](#on-windows)
+	- [On MacOS](#on-macos)
+	- [In the Console](#in-the-console)
 
 # Introduction
 Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 and 4.
@@ -70,11 +79,11 @@ You can then use your application as you usually would and [view the tracing res
 
 The Code Pulse software consists of two parts: the Code Pulse application and the Code Pulse trace agents. The Code Pulse application and the Java trace agent run on Windows, macOS, and Linux. The .NET Framework agent runs on Windows only.
 
-## Upgrading from Code Pulse 2.0
+## Upgrading from Code Pulse 2.0 and 2.5
 
-Code Pulse provides backward compatibility with the previous Code Pulse version by allowing you to import projects exported from Code Pulse 2.0. Before installing Code Pulse 2.5, use Code Pulse 2.0 to export any projects you want to load into Code Pulse 2.5.
+Code Pulse provides backward compatibility with previous Code Pulse versions by allowing you to import projects exported from Code Pulse 2.0 and 2.5. Before installing Code Pulse 2.6, use Code Pulse 2.0 or 2.5 to export any projects you want to load into Code Pulse 2.6.
 
-> **Note:** You must recreate your project if you want to use the new source code feature in Code Pulse 2.5.
+> **Note:** If your project was a 2.0 project, you must recreate your project if you want to use the new source code feature introduced in Code Pulse 2.5.
 
 ## Installing the Code Pulse Application
 
@@ -113,6 +122,8 @@ Code Pulse runs an embedded .NET Symbol Service that it uses when you upload an 
 
 If a problem occurs during startup, the application log might provide additional insight into the issue. To see the application log, run Code Pulse with the `--log` flag (e.g., `C:\Program Files\Code Pulse\codepulse.exe --log`) to display the log in a separate window.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 ### macOS Instructions
 
 On macOS, Code Pulse is distributed as a `.zip` file. Download the `.zip`, extract it to a folder of your choosing, and run the `Code Pulse` application. You can optionally move the application from the extracted directory to your Applications folder.
@@ -124,6 +135,8 @@ Code Pulse runs an embedded .NET Symbol Service that it uses when you upload an 
 If a problem occurs during startup, the application log might provide additional insight into the problem. To run the application from the command line, you'll need to navigate to the application folder via the command line. So, if you copied Code Pulse to the `Applications` folder, from Terminal do the following to display the log data in a separate window:
 
 `/Applications/Code\ Pulse.app/Contents/MacOS/nwjs --log`
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 ### Linux Instructions
 
@@ -138,6 +151,8 @@ Code Pulse runs an embedded .NET Symbol Service that it uses when you upload an 
 > **Note:** The .NET Symbol Service uses port 49582 by default, but you can change the port by setting the SYMBOL\_SERVICE\_PORT environment variable before running Code Pulse.
 
 If a problem occurs during startup, the application log might provide additional insight into the issue. To see the application log, run Code Pulse with the `--log` flag (e.g., `./codepulse.exe --log`) to display the log in a separate window.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 ### Installing the Code Pulse Trace Agents
 
@@ -187,9 +202,13 @@ For Java programs, the input file must be a Java archive (`.jar`, `.war`, `.ear`
 
 As Code Pulse searches nested Java archives, it may find two or more Java methods with the same package, class, and method name. When this happens, the method will appear in multiple locations within the project's application inventory. During tracing, any code coverage detected for the duplicated method will appear alongside each related application inventory item.
 
+> **Note:** You cannot trace a class that does not include a package name. These classes show up under <default-package> in the Application Inventory.
+
 Code Pulse supports Java JSP files and stores them separately within the application inventory. While Code Pulse can read multiple `.war` files contained in the input file, it can represent only one instance of each unique JSP path in the application inventory and will log a warning if duplicate JSP files are detected when parsing an input file.
 
 Code Pulse links Java source code to compiled Java code by matching the path location of a Java source code file to the package name associated with compiled code. For example, it links a file named main.java found in the source\com\codedx\myapp folder of an uploaded archive file with the compiled Java code for type com.codedx.myapp.main. If uploading a Java archive, the main.java file can appear in any folder provided that the directory path ends with com\codedx\myapp.
+
+> **Note:** Code Pulse can read source code from .java and .jsp files.
 
 ## Packaging Your .NET Framework Application
 
@@ -202,6 +221,8 @@ Code Pulse discovers compiled code in the input file when it establishes a new p
 > ![Advanced Precompile Settings](resources/precompile.png)
 
 Code Pulse links .NET source code to compiled .NET code by comparing the file path of a .NET source code file, relative to an input file, to the absolute file path found in a `.pdb` file. The root folder of a .NET source tree should appear under the root folder of an input file. For example, consider a file named Main.cs stored on disk in a folder C:\Code\MyApp\Main.cs. Compiling Main.cs generates a program named Main.exe with a `.pdb` file named Main.pdb. Code Pulse will link MyApp\Main.cs to Main.exe provided that the MyApp folder appears at the root of an input `.zip` file. Unlike the Java case, storing the MyApp folder in a source folder in the root directory of the archive would not work because Code Pulse would not match the Main.cs relative directory path (source\MyApp) with the absolute directory path pulled from the `.pdb` file (C:\Code\MyApp).
+
+> **Note:** Code Pulse can read source code from .cs, .vb, .fs, .cpp,  and .h files.
 
 ## Uploading Your Input File
 
@@ -256,7 +277,11 @@ Each item in the application inventory has the following sections, listed from l
 
 #### Dependency-Check Report
 
-When you create a new project, Code Pulse runs the [OWASP Dependency-Check](https://www.owasp.org/index.php/OWASP_Dependency_Check) tool on the application you packaged. When the results are available, Code Pulse adds to the Application Inventory an icon that shows the number of vulnerable dependencies found in the Dependency-Check report. A green icon containing a zero means that the tool did not found any vulnerable dependencies. 
+When you create a new project, Code Pulse runs the bundled [OWASP Dependency-Check](https://www.owasp.org/index.php/OWASP_Dependency_Check) tool on the application you packaged. When the results are available, Code Pulse adds to the Application Inventory an icon that shows the number of vulnerable dependencies found in the Dependency-Check report. 
+
+> **Note:** The OWASP Dependency-Check tool requires Internet access as described [here](https://jeremylong.github.io/DependencyCheck/data/index.html). 
+
+A green icon containing a zero means that the tool did not found any vulnerable dependencies. 
 
 ![Dependency-Check No Vulnerable Dependencies](resources/dependency-check-no-vulnerable-dependencies.png)
 
@@ -327,6 +352,8 @@ To assist with any necessary troubleshooting, the Java agent can write messages 
 
 > **Note:** When specifying a log file in the `-javaagent` parameter, the account running your application must have write permission to the log file location.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 How you provide the `-javaagent` parameter to the JVM depends on your application type.
 
 ### Java Non-Web Applications
@@ -345,6 +372,8 @@ If everything goes well, your application should start up and initiate a connect
 > **Note:** If the current project you're viewing isn't the one you want to associate the trace with, you have the option of selecting a different project, including creating a new one if needed.
 
 Your application should appear to run exactly as it normally does. If something went wrong, you might see an error message in the console when you try to run your app. If you specified a log file in the `-javaagent` parameter, check the log for additional details.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 Closing the application will cause the trace to end.
 
@@ -372,6 +401,8 @@ With Code Pulse running, restart Apache Tomcat after updating its configuration 
 
 Your application should appear to run exactly as it normally does. If something went wrong and you specified a log file in the `-javaagent` parameter, check the log for additional details.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 Shutting down the application will cause the trace to end. 
 
 ### Java Eclipse Jetty Applications
@@ -394,6 +425,8 @@ With Code Pulse running, restart Eclipse Jetty after updating its configuration 
 > **Note:** If the current project you're viewing isn't the one you want to associate the trace with, you have the option of selecting a different project, including creating a new one if needed.
 
 Your application should appear to run exactly as it normally does. If something went wrong and you specified a log file in the `-javaagent` parameter, check the log for additional details.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 Shutting down the application will cause the trace to end. 
 
@@ -435,6 +468,8 @@ The Code Pulse .NET tracer will pause after it prints the "Open Code Pulse, sele
 
 The Code Pulse .NET Tracer will send code coverage data related to a web request after each completed response. If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
 
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
+
 Press Enter to end the web application and the trace session. This is the recommended approach for ending a trace because it will also cause Code Pulse to send any code coverage data it recorded separate from a web request, such as calls to ASP.NET startup methods (e.g., Application_Start).
 
 If the World Wide Web Publishing Service stops, the trace will also end. 
@@ -452,6 +487,8 @@ To make a new trace connection for an executable .NET Framework program, enter t
 The value of `-SendVisitPointsTimerInterval` determines the number of milliseconds the Code Pulse .NET Tracer must wait before sending code coverage data to Code Pulse.
 
 If something goes wrong, you may see an error message in the console when you try to run the Code Pulse .NET Tracer. You may also find messages in the log file stored in your AppData folder under `Code Dx\Code Pulse\log-files`. The Code Pulse logging shows informational, warning, and error messages by default. For additional details, include debug messages by specifying the `-Log:Debug` command line argument.
+
+> **Note:** For more information on viewing application logs, see the [Viewing Code Pulse Logs](#viewing-code-pulse-logs) section.
 
 ### .NET Framework IIS Express Applications
 
@@ -595,6 +632,76 @@ To stop an active trace you can either stop it from Code Pulse or just stop the 
 
 ![Code Pulse Stop Trace](resources/trace-stop-button.png)
 
+# Identifying a Web Application Attack Surface
+
+An application may contain a number of endpoints - URLs or locations where a web service can be accessed by a client application. These endpoints may allow an unauthorized user the ability to enter data or extract data from that environment. The sum of those different endpoints is known as the attack surface of an application.
+
+Code Pulse leverages the [Attack Surface Detector CLI](https://github.com/secdec/attack-surface-detector-cli "Attack Surface Detector CLI") (ASD) to find the attack surface and subsequently display it to you within Code Pulse. The ASD runs automatically for each project when it is ingested. Once ingestion is complete, surface information is available to Code Pulse for display. Nodes in the treemap are marked with an icon that indicates if the node - a method - is a surface method.
+
+## Surface Mode in Application Inventory
+
+The application inventory provides access to functionality that will filter the treemap display to show only surface methods and will highlight in the application inventory only nodes that contain surface descendants. This functionality is accessed by toggling ON the surface mode button present under the application inventory title.
+
+![Surface Mode Toggle](resources/app-inv-surface-toggle.png)
+
+The surface mode button provides information about the state of surface methods within the application. Hovering over the button will display a tooltip which will indicate if the ASD is processing, indicate if there are results, or will provide a count of surface methods detected. In the case of a failure during processing, the button may also indicate an error has occurred.
+
+> **Note:** The surface mode button will be enabled when there are surface methods present. Otherwise, this button will be disabled.
+
+While surface mode is ON, the application inventory limits the selection of nodes to only leaf nodes that contain surface descendants. Other items in the application inventory are disabled.
+
+> **Note:** If surface mode is enabled when the count of surface methods goes to zero, the surface mode toggle will remain enabled so that you may toggle it off so that you can resume normal Code Pulse operations.
+
+![Surface Mode ON](resources/surface-mode-on.png)
+
+It is possible that an error can occur while processing the attack surface for your application. In this case, the surface mode icon will turn a red color with tooltip text alerting you to the fact there has been an error in ASD processing.
+
+![Surface Mode ERROR](resources/surface-mode-error.png)
+
+## Surface in the Source Viewer
+
+The source viewer contains an indicator of whether the source method being viewed is a surface method or not. The ASD looks at source code for particular web frameworks, which initially determines if a method is a surface method or not. However, it is possible the ASD does not know about other frameworks that may also expose an endpoint that adds to the attack surface, so there is the ability to manually toggle whether a method is a surface method.
+
+![Surface Method Indicator in Source View](resources/source-surface-indicator.png)
+
+A method may be marked as either a surface method or not a surface method. This indicator displays that status and also allows you to override that status. By clicking the icon, you may toggle the surface status of the method to on or off.
+
+## Surface Icons
+
+The various markings used to indicate surface are as follows:
+
+![Surface Off](resources/surface-off.png)
+
+The "surface off" icon is used in the surface mode toggle and the surface mark in the source viewer. As part of the surface mode toggle, it is used to indicate that the surface mode is turned off. As a part of the source viewer, it is used to indicate that a method is not a surface method.
+
+![Surface On](resources/surface-on.png)
+
+The "surface on" icon is used in the surface mode toggle, surface marks in the treemap, and the surface mark in the source viewer. As part of the surface mode toggle, it is used to indicate that the surface mode is turned on. As a surface mark in the treemap, it is used to indicate that a method is a surface method. Finally, as a part of the source viewer, it is used to indicate that a method is a surface method.
+
+![Surface On Small](resources/surface-on-sm.png)
+
+The small "surface on" icon is used as a surface mark in the treemap. This mark indicates that a method is a surface method but is used when visual space is limited.
+
+These surface marks in the treemap gives the ability to quickly see what the web application attack surface is for your application.
+
+![Assortment of Surface Methods in the Treemap](resources/assortment-of-surface-in-treemap.png)
+
+In the above screenshot, a number of methods have been marked as surface methods within the ContosoUniversity.Controllers package. These methods stand out from the other methods in the treemap and make it easy to spot the attack surface of your application.
+
+Due to the use of colors in the treemap, the surface marks in the treemap have adaptive coloring which maintains a high contrast between the mark and the background.
+
+![Assortment of Surface Methods in the Treemap with Variety of Colors](resources/assortment-of-surface-in-treemap-with-colors.png)
+
+Notice in this screenshot that the red colored nodes have a light blue surface mark icon and the blue colored nodes have a yellow surface mark icon. This is due to the adaptive coloring to maintain high contrast with colored nodes.
+
+## Surface Limitations
+
+When a project is loaded, the ASD will run in the background working to detect the attack surface of the application. During this time, you can still interact with Code Pulse. If you load the treemap or view source for a method during this time, it's possible you will not get appropriate surface method indications. Once surface data is made available, these areas will work as expected.
+
+Due to the layout of the treemap, we make use of two different icons to accommodate smaller and smaller spaces. It is possible, however, that the space available is too small. In such cases, the icon may be too small to see or may not be present at all.
+
+> **Note:** This only affects the display in the treemap. Viewing the source of the method will still show the appropriate indicator.
+
 # Managing Projects
 
 As you create and import projects, they will be added into the Project List. It lets you can navigate between projects, export them for sharing, and delete them. The Project List can be found anywhere you go in Code Pulse. On the main screen, it's featured prominently on the side. On the Project Details screen, it is hidden at first, but will slide into view when you click the "Projects" button at the top.
@@ -650,3 +757,19 @@ To uninstall Code Pulse, locate the "Code Pulse" entry in the list of installed 
 To uninstall the Code Pulse .NET Tracer, locate the "Code Pulse .NET Tracer" entry in the list of installed Windows programs (`Apps & Features` or `Programs and Features`), select the entry and click Uninstall.
 
 ![Uninstall Code Pulse .NET Tracer](resources/code-pulse-dotnet-tracer-uninstall.png)
+
+# Viewing Code Pulse Logs
+
+Code Pulse has several mechanisms for viewing more detailed information about what is happening within Code Pulse. This information can be especially useful when trying to solve issues or to aid in other support-type requests.
+
+## On Windows
+
+The log files on a Windows Code Pulse version can be found in the directory `%APPDATA%\Code Dx\Code Pulse\log-files`.
+
+## On MacOS
+
+The log files on a MacOS Code Pulse version can be found in the directory `/Users/<userid>/Library/Application Support/Code Pulse/log-files/codepulse.log` where `<userid>` is the username.
+
+## In the Console
+
+You can add a command-line option to the codepulse.exe command to redirect the console log to standard error: `codepulse --enable-logging=stderr`.
