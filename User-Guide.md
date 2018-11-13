@@ -44,7 +44,7 @@
 	- [Stopping a Trace](#stopping-a-trace)
 - [Identifying a Web Application Attack Surface](#identifying-a-web-application-attack-surface)
 	- [Surface Mode in Application Inventory](#surface-mode-in-application-inventory)
-	- [Surface in Source Viewer](#surface-in-source-viewer)
+	- [Surface in the Source Viewer](#surface-in-the-source-viewer)
 	- [Surface Icons](#surface-icons)
 	- [Surface Limitations](#surface-limitations)
 - [Managing Projects](#managing-projects)
