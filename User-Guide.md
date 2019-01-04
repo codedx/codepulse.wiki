@@ -59,7 +59,7 @@
 	- [In the Console](#in-the-console)
 
 # Introduction
-Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 9, and .NET Framework programs for CLR versions 2 and 4.
+Code Pulse is a real-time code coverage tool that runs on Windows, macOS, and Linux. It includes agent programs for Java and .NET that monitor your application to track code coverage details at the method or source code level so that it can show you what's being called and when. Code Pulse currently supports Java programs up to Java 11, and .NET Framework programs for CLR versions 2 and 4.
 
 ![Code Pulse in Action](resources/code-pulse-in-action.png)
 
@@ -773,3 +773,4 @@ The log files on a MacOS Code Pulse version can be found in the directory `/User
 ## In the Console
 
 You can add a command-line option to the codepulse.exe command to redirect the console log to standard error: `codepulse --enable-logging=stderr`.
+
