@@ -26,11 +26,13 @@
 		- [Java Apache Tomcat Applications](#java-apache-tomcat-applications)
 		- [Java Eclipse Jetty Applications](#java-eclipse-jetty-applications)
 		- [Java Tracing Filter](#java-tracing-filter)
+		- [Skip Java Trace User Acknowledgment](#skip-java-trace-user-acknowledgment)
 	- [Connecting .NET Framework Applications](#connecting-net-framework-applications)
 	    - [.NET Framework IIS Web Applications](#net-framework-iis-web-applications)
 		- [.NET Framework Non-Web Applications](#net-framework-non-web-applications)
 		- [.NET Framework IIS Express Applications](#net-framework-iis-express-applications)		
 		- [.NET Framework Tracing Filter](#net-framework-tracing-filter)
+		- [Skip .NET Trace User Acknowledgment](#skip-net-trace-user-acknowledgment)
 - [Viewing a Trace](#viewing-a-trace)
 	- [During Tracing](#during-tracing)
 	- [The Treemap Legend](#the-treemap-legend)
@@ -50,6 +52,7 @@
 - [Managing Projects](#managing-projects)
 	- [Sharing a Project](#sharing-a-project)
 	- [Deleting a Project](#deleting-a-project)
+- [Running Multiple Code Pulse Instances](#running-multiple-code-pulse-instances)
 - [Removing Code Pulse](#removing-code-pulse)
 	- [Windows Uninstall](#windows-uninstall)
 	- [.NET Framework Trace Agent Uninstall](#net-framework-trace-agent-uninstall)
@@ -346,6 +349,8 @@ Port number 8765 is the default port, but you can use the Settings for Java wind
 
 > **Note:** You could also change `localhost` to be an IP address. You could use this to run the traced application on one machine, and Code Pulse on another. For example, if Code Pulse is running on a machine accessible through the network at address `192.168.55.55` and listening on port `8765`, you could replace `localhost:<port>` with `192.168.55.55:8765`.
 
+You can also change the Agent Connection Port by setting the CODE\_PULSE\_TRACE\_PORT environment variable before running Code Pulse.
+
 To assist with any necessary troubleshooting, the Java agent can write messages to a log file, which you can enable by appending `;log=</path/to/logfile>` to the `-javaagent` parameter, replacing `</path/to/logfile>` with the location of the log. For example, to store the log file in the C:\temp folder, replace `</path/to/logfile>` in the following string with `c:\temp\log.txt`.
 
     "-javaagent:</path/to/agent.jar>=localhost:<port>;log=</path/to/logfile>"
@@ -438,6 +443,14 @@ The Java agent's communication with Code Pulse adds some overhead, so expect som
 
 > **Note:** The number of items you trace affects the performance of your application when running it with Code Pulse. By default, Code Pulse will check items from the "Classes" and "JSPs" groups to be instrumented, ignoring classes from the "JARS" group.
 
+### Skip Java Trace User Acknowledgment
+
+By default, Code Pulse requires you to accept an incoming agent connection to start a trace. If you want to skip trace acknowledgment, you can set the CODE_PULSE_TRACE_SKIP_ACK environment variable to either true or yes before running Code Pulse. When bypassing user acknowledgment, you must provide the ID of the Code Pulse project that will receive trace data. You can find the ID of a Code Pulse project under its name in the Project List.
+
+![Project ID](resources/project-list-project-id.png)
+
+For Java traces, add a `projectId` parameter to the `-javaagent` string. For example, `-javaagent:/path/to/agent.jar=localhost:8765;projectId=1` will automatically start a trace for the Code Pulse project with ID=1 when the skip user acknowledgment feature is enabled.
+
 ## Connecting .NET Framework Applications
 
 The Code Pulse .NET Tracer supports two modes: App Profiling and IIS Web App Profiling. The Code Pulse Settings window, accessible by clicking the gear icon in the upper right corner of the Project Details page, includes a Settings for .NET section that shows example usages of each mode.
@@ -450,7 +463,7 @@ How you run the Code Pulse .NET Tracer depends on your application type.
 
 ### .NET Framework IIS Web Applications
 
-The `-IIS` switch enables the IIS Web App Profiling mode, which requires values for the `-TargetDir` and `-IISAppPoolIdentity` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765.
+The `-IIS` switch enables the IIS Web App Profiling mode, which requires values for the `-TargetDir` and `-IISAppPoolIdentity` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765 in the Settings window or with the CODE\_PULSE\_TRACE\_PORT environment variable before running Code Pulse.
 
 To make a new trace connection for an IIS-based .NET Framework program, run an elevated Command Prompt and enter the following command by replacing `<port>` with the port number Code Pulse expects to use (e.g., 8765), `<targetdir>` with the path to the web application binaries (e.g., C:\inetpub\wwwroot\mywebapp\bin), and `<domain\username>` with the application pool identity of the web application (e.g., IIS AppPool\DefaultAppPool):  
 
@@ -476,7 +489,7 @@ If the World Wide Web Publishing Service stops, the trace will also end.
 
 ### .NET Framework Non-Web Applications
 
-When the `-IIS` switch is not specified, the Code Pulse .NET Tracer application runs in App Profiling mode. This requires values for the `-Target` and `-SendVisitPointsTimerInterval` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765.
+When the `-IIS` switch is not specified, the Code Pulse .NET Tracer application runs in App Profiling mode. This requires values for the `-Target` and `-SendVisitPointsTimerInterval` command line arguments. Specify a `-CodePulsePort` value if you changed the default Code Pulse port of 8765 in the Settings window or with the CODE\_PULSE\_TRACE\_PORT environment variable before running Code Pulse.
 
 To make a new trace connection for an executable .NET Framework program, enter the following command by replacing `<port>` with the port number Code Pulse expects to use (e.g., 8765), `<targetpath>` with the path to the .NET Framework executable (e.g., c:\apps\myapp.exe), and `<milliseconds>` with a value greater than 0 (e.g., 1000).
 
@@ -511,6 +524,16 @@ As an example, here's the filter parameter value to include types in the Contoso
 You can specify a filter based on namespace by using a wildcard filter to ignore assembly name. For example, here's the filter parameter value to include types in the ContosoUniversity.Controllers namespace regardless of assembly name:
 
 	-Filter:"+[*]ContosoUniversity.Controllers*"
+
+### Skip .NET Trace User Acknowledgment
+
+By default, Code Pulse requires you to accept an incoming agent connection to start a trace. If you want to skip trace acknowledgment, you can set the CODE_PULSE_TRACE_SKIP_ACK environment variable to either true or yes before running Code Pulse. When bypassing user acknowledgment, you must provide the ID of the Code Pulse project that will receive trace data. You can find the ID of a Code Pulse project under its name in the Project List.
+
+![Project ID](resources/project-list-project-id.png)
+
+For .NET traces, specify a `ProjectId` parameter on the `CodePulse.DotNet.Tracer.exe` command line. For example, the following command will will automatically start a trace for the Code Pulse project with ID=1 when the skip user acknowledgment feature is enabled.
+
+"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" "-Target:<targetpath>" -SendVisitPointsTimerInterval:<milliseconds> -CodePulsePort:<port> -ProjectId:1
 
 # Viewing a Trace
 
@@ -741,6 +764,26 @@ The Import Project form and its controls are similar to the New Project form, ex
 When you click the delete link, Code Pulse will display a confirmation dialog. Click OK to delete the project. Deleted projects cannot be recovered.
 
 ![Delete Project](resources/notification-project-delete.png)
+
+# Running Multiple Code Pulse Instances
+
+Code Pulse supports running multiple Code Pulse instances with separately stored configuration and project data. Each instance is identified by a name that can be set with the CODE\_PULSE\_INSTANCE\_NAME environment variable before running Code Pulse. Instance names have a maximum length of 50 characters and can contain alphanumeric characters, dashes, and underscores.
+
+> **Note:** Code Pulse uses an underscore to replace any invalid characters found in an instance name.
+
+If you want to run multiple Code Pulse instances at the same time, you must use different Code Pulse instance names and you must specify an extra command-line parameter when running Code Pulse. Use the `--user-data-dir` parameter to specify a directory where application framework data can be stored; each concurrently running Code Pulse instance must specify a different directory, and remember to override the default trace port and symbol service port when running more than one Code Pulse instance at a time.
+
+The following Windows example starts two Code Pulse instances running concurrently. The first instance, named Instance1, uses %TEMP%/CP-Instance1 for its user data directory and the default trace and symbol service port numbers (8765 and 49582). The second instance, named Instance2, runs with user data directory %TEMP%/CP-Instance2 and 8766 and 49583 for the trace and symbol service ports respectively.
+
+```
+C:\> set CODE_PULSE_INSTANCE_NAME=Instance1
+C:\> codepulse --user-data-dir=%TEMP%/CP-Instance1
+C:\>
+C:\> set CODE_PULSE_INSTANCE_NAME=Instance2
+C:\> set CODE_PULSE_TRACE_PORT=8766
+C:\> set SYMBOL_SERVICE_PORT=49583
+C:\> codepulse --user-data-dir=%TEMP%/CP-Instance2
+```
 
 # Removing Code Pulse
 
