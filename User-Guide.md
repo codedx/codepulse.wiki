@@ -533,7 +533,7 @@ By default, Code Pulse requires you to accept an incoming agent connection to st
 
 For .NET traces, specify a `ProjectId` parameter on the `CodePulse.DotNet.Tracer.exe` command line. For example, the following command will will automatically start a trace for the Code Pulse project with ID=1 when the skip user acknowledgment feature is enabled.
 
-"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" "-Target:<targetpath>" -SendVisitPointsTimerInterval:<milliseconds> -CodePulsePort:<port> -ProjectId:1
+	"C:\Program Files (x86)\Code Pulse .NET Tracer\CodePulse.DotNet.Tracer.exe" "-Target:<targetpath>" -SendVisitPointsTimerInterval:<milliseconds> -CodePulsePort:<port> -ProjectId:1
 
 # Viewing a Trace
 
